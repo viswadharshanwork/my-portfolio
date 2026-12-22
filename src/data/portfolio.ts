@@ -1,0 +1,828 @@
+export type DisciplineId =
+  | "ai-ml"
+  | "embedded-iot"
+  | "robotics-energy"
+  | "apps-web"
+  | "mechanical-cad";
+
+export interface DisciplineMeta {
+  id: DisciplineId;
+  doorLabel: string;
+  shortLabel: string;
+  subtitle: string;
+  tagline: string;
+  doorColor: string;
+  doorDark: string;
+  accentHex: string;
+  secret?: boolean;
+  highlights: string[];
+  projectIds: string[];
+}
+
+export interface ProjectMetric {
+  label: string;
+  value: string;
+}
+
+export interface ProjectItem {
+  id: string;
+  number: string;
+  title: string;
+  shortTitle: string;
+  discipline: DisciplineId;
+  category: string;
+  status: string;
+  development: string;
+  summary: string;
+  overview: string;
+  image: string;
+  imageAlt: string;
+  technologies: string[];
+  features: string[];
+  contributions?: string[];
+  hardware?: string[];
+  metrics?: ProjectMetric[];
+  metricsNote?: string;
+  disclaimer?: string;
+  conceptFormula?: string;
+  teamMembers?: string[];
+  subProjects?: { name: string; focus: string }[];
+  futureScope?: string[];
+  githubUrl?: string;
+  githubLabel?: string;
+  deviceFrame: "desktop" | "mobile" | "hardware";
+}
+
+export interface SkillGroup {
+  id: string;
+  label: string;
+  description: string;
+  items: { name: string; level: "Advanced" | "Intermediate" | "Beginner" }[];
+}
+
+export interface StoryChapter {
+  id: string;
+  year: string;
+  period: string;
+  eyebrow: string;
+  title: string;
+  org: string;
+  location?: string;
+  isNow?: boolean;
+  glowLight: [string, string];
+  glowDark: [string, string];
+  bullets: string[];
+  tags: string[];
+}
+
+export interface CertificationItem {
+  id: string;
+  title: string;
+  organization: string;
+  period: string;
+  badge: string;
+  summary: string;
+  details: string[];
+  pdfUrl: string;
+  previewImage: string;
+  previewAlt: string;
+  note?: string;
+}
+
+export const PROFILE = {
+  name: "Viswa Dharshan S",
+  firstName: "Viswa",
+  initials: "VD",
+  roleLine: "Mechatronics & Automation Engineering Student | AI & ML Enthusiast | Developer",
+  headline: "Building Intelligent Systems at the Intersection of Engineering and Technology.",
+  supportingText:
+    "Mechatronics and Automation Engineering student exploring AI, machine learning, robotics, embedded systems and software development.",
+  location: "Tamil Nadu, India",
+  campus: "Vellore Institute of Technology (VIT), Chennai",
+  degree: "B.Tech – Mechatronics and Automation Engineering",
+  batch: "2025–2029",
+  yearLabel: "Second year",
+  email: "viswadharshanwork@gmail.com",
+  github: "https://github.com/viswadharshanwork",
+  linkedin: "https://www.linkedin.com/in/viswa-dharshan-s-51038738b/",
+  calendarRoles: [
+    "AI & ML Builder",
+    "Mechatronics Eng",
+    "Embedded & IoT",
+    "Software Dev",
+    "CAD Designer",
+  ],
+  aboutParagraphs: [
+    "I am Viswa Dharshan S, a second-year B.Tech Mechatronics and Automation Engineering student at Vellore Institute of Technology (VIT), Chennai, from the 2025–2029 batch.",
+    "I am passionate about combining mechanical engineering, electronics, automation and software development to build practical and intelligent solutions. My interests span Artificial Intelligence and Machine Learning, Robotics, Embedded Systems, IoT, Mechanical Design, Web Development and Application Development.",
+    "I enjoy exploring new technologies and turning ideas into functional prototypes and applications—from predictive maintenance and smart monitoring systems to machine learning fraud detection, healthcare awareness apps and solar tracking platforms. I also enjoy experimenting with AI-assisted development and vibe coding to speed up prototyping.",
+    "My goal is to continuously expand my technical knowledge and build thoughtful systems that connect software with real-world engineering.",
+  ],
+  academicAreas: [
+    "Manufacturing Processes",
+    "Mechanical System Design & Analysis",
+    "Intelligent Systems",
+    "Artificial Intelligence & Machine Learning",
+    "Programmable Logic Controllers",
+    "Embedded Systems",
+    "Electronics & Automation",
+  ],
+  additionalLearning: "German Language – A1 level",
+  interests: [
+    "Artificial Intelligence & Machine Learning",
+    "Robotics & Automation",
+    "Embedded Systems",
+    "Internet of Things",
+    "Mechanical Design & CAD",
+    "Web Development",
+    "Android Application Development",
+    "Predictive Maintenance",
+    "Intelligent Monitoring Systems",
+    "Generative AI & AI-assisted Development",
+  ],
+  professionalStatement:
+    "I am always interested in learning new technologies, collaborating on engineering projects and developing practical solutions that combine software, electronics, mechanical systems and intelligent automation. Feel free to connect with me for technical discussions, collaborations and project opportunities.",
+} as const;
+
+export const DISCIPLINES: DisciplineMeta[] = [
+  {
+    id: "ai-ml",
+    doorLabel: "AI & ML",
+    shortLabel: "AI & ML",
+    subtitle: "INTELLIGENT SOFTWARE & DATA MODELS",
+    tagline: "Machine learning systems, imbalanced classification, and explainable interfaces.",
+    doorColor: "#2C3E57",
+    doorDark: "#223044",
+    accentHex: "#5C84CA",
+    highlights: [
+      "Credit card fraud detection with Random Forest & SMOTE",
+      "Weighted ML-refined symptom awareness assistant",
+      "Interactive Streamlit & React.js interfaces",
+      "Transparent metrics & honest evaluation limits",
+    ],
+    projectIds: ["fraud-detection", "symptosense"],
+  },
+  {
+    id: "embedded-iot",
+    doorLabel: "Embedded & IoT",
+    shortLabel: "Embedded",
+    subtitle: "SENSORS, MICROCONTROLLERS & MONITORING",
+    tagline: "Hardware-first prototypes connecting physical sensors with alert logic.",
+    doorColor: "#4A3540",
+    doorDark: "#3B2933",
+    accentHex: "#B26A94",
+    highlights: [
+      "ESP32, Arduino UNO & STM32 prototyping",
+      "Vibration & current sensing (MPU6050, ACS712)",
+      "ESP32-CAM face detection door lock exploration",
+      "Sleep detection & intelligent alert concepts",
+    ],
+    projectIds: [
+      "smart-bolt",
+      "fan-maintenance",
+      "esp32-cam-lock",
+      "sleep-detection",
+    ],
+  },
+  {
+    id: "robotics-energy",
+    doorLabel: "Robotics & Energy",
+    shortLabel: "Robotics",
+    subtitle: "ENERGY-AWARE ACTUATION & CONTROL",
+    tagline: "Mechatronic platforms balancing sensing, actuation, and net power gain.",
+    doorColor: "#7A8670",
+    doorDark: "#636D5A",
+    accentHex: "#84AE68",
+    highlights: [
+      "Dual-axis solar panel orientation frame",
+      "ESP32-S3 with dual MG996R servo control",
+      "INA219 power & LDR light feedback",
+      "Energy-aware positioning concept (in progress)",
+    ],
+    projectIds: ["solar-platform"],
+  },
+  {
+    id: "apps-web",
+    doorLabel: "Apps & Web",
+    shortLabel: "Apps & Web",
+    subtitle: "MOBILE APPS & FRONTEND PRACTICE BUILDS",
+    tagline: "Practical Android nutrition tracking and responsive website explorations.",
+    doorColor: "#A4552C",
+    doorDark: "#8A4624",
+    accentHex: "#E27A3A",
+    highlights: [
+      "MacroFit AI Android app (in development)",
+      "Lara Coffee and Creamery website concept",
+      "HITECH AQUA & Evergreen Academy builds",
+      "Personal practice & responsive UI learning",
+    ],
+    projectIds: ["macrofit-ai", "personal-websites"],
+  },
+  {
+    id: "mechanical-cad",
+    doorLabel: "Mechanical & CAD",
+    shortLabel: "CAD",
+    subtitle: "SOLIDWORKS MODELLING & COMPONENT DESIGN",
+    tagline: "3D mechanical assemblies, CAD visualization, and 3D printing prep.",
+    doorColor: "#5D534A",
+    doorDark: "#49413A",
+    accentHex: "#C9A66B",
+    secret: true,
+    highlights: [
+      "3D mechanical modelling in SolidWorks",
+      "Component design & assembly visualization",
+      "AutoCAD drafting & MATLAB analysis",
+      "Ultimaker Cura & Meshmixer 3D printing prep",
+    ],
+    projectIds: ["solidworks-cad"],
+  },
+];
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    id: "fraud-detection",
+    number: "01",
+    title: "Online Fraud Detection Using Machine Learning",
+    shortTitle: "Fraud Detection ML",
+    discipline: "ai-ml",
+    category: "Artificial Intelligence / Machine Learning",
+    status: "Demo app runs locally",
+    development: "Team project",
+    summary:
+      "Credit card fraud detection system classifying transactions as legitimate or potentially fraudulent on highly imbalanced historical data.",
+    overview:
+      "Developed a machine-learning-based credit card fraud detection system that addresses the challenge of spotting rare fraudulent transactions in a highly imbalanced dataset. Combines disciplined preprocessing, baseline comparison, SMOTE experimentation, and a tuned Random Forest model served through an interactive Streamlit interface.",
+    image: "/images/portfolio/project-fraud-detection.jpg",
+    imageAlt: "Abstract fraud detection analytics dashboard visualization with probability indicators",
+    technologies: [
+      "Python",
+      "NumPy",
+      "Pandas",
+      "Scikit-learn",
+      "Random Forest",
+      "SMOTE",
+      "Streamlit",
+    ],
+    features: [
+      "Credit card transaction dataset analysis & exploratory data analysis",
+      "Duplicate detection and removal preprocessing pipeline",
+      "Logistic Regression baseline & SMOTE class-imbalance experimentation",
+      "Random Forest classifier (200 estimators, balanced class weighting, 50% threshold)",
+      "Hyperparameter tuning & feature importance visualization",
+      "Interactive Streamlit app for fraud probability prediction & risk indication",
+    ],
+    contributions: [
+      "Data preprocessing",
+      "Model training",
+      "SMOTE experimentation",
+      "Random Forest development",
+      "Hyperparameter tuning",
+      "Streamlit application development",
+    ],
+    metrics: [
+      { label: "Accuracy", value: "99.95%" },
+      { label: "Fraud Precision", value: "94.44%" },
+      { label: "Fraud Recall", value: "71.58%" },
+      { label: "F1-Score", value: "81.44%" },
+      { label: "ROC-AUC", value: "94.30%" },
+      { label: "PR-AUC", value: "81.89%" },
+    ],
+    metricsNote:
+      "Reported results from the project's Review 2 evaluation on its specific dataset and test split.",
+    githubUrl: "https://github.com/viswadharshanwork/online-fraud-detection-ml",
+    githubLabel: "View on GitHub",
+    deviceFrame: "desktop",
+  },
+  {
+    id: "symptosense",
+    number: "02",
+    title: "SymptoSense: AI Symptom Analysis Assistant",
+    shortTitle: "SymptoSense AI",
+    discipline: "ai-ml",
+    category: "Artificial Intelligence / Healthcare Technology",
+    status: "Hackathon project",
+    development: "Team project",
+    summary:
+      "Interactive health-awareness assistant combining rule-based symptom analysis with weighted ML refinement and an AI Chat Doctor.",
+    overview:
+      "SymptoSense is a hackathon-built health awareness web application designed to help users understand potential health risks from selected symptoms through an explainable, accessible interface. Displays before-and-after ML refinement comparisons, precautions, and downloadable awareness reports.",
+    image: "/images/portfolio/project-symptosense.jpg",
+    imageAlt: "Clean health awareness assistant interface mockup on soft neutral background",
+    technologies: [
+      "React.js",
+      "HTML5",
+      "CSS",
+      "Rule-Based Logic",
+      "Weighted ML Refinement",
+    ],
+    features: [
+      "Interactive symptom selection cards & manual symptom input",
+      "Disease knowledge base with predefined symptom sets & severity mapping",
+      "Rule-based symptom analysis with weighted ML-refined risk scoring",
+      "Before-and-after ML refinement comparison view",
+      "Interactive AI Chat Doctor with explanations & precautions",
+      "Downloadable health reports with awareness disclaimers",
+    ],
+    contributions: [
+      "React frontend development",
+      "Symptom analysis logic",
+      "ML refinement and weighted risk scoring",
+      "AI Chat Doctor development",
+    ],
+    teamMembers: ["Fawaz Ahmed", "Santhosh", "Hishaam", "Viswa"],
+    disclaimer:
+      "Health-awareness application only — not a medical diagnosis system or substitute for professional healthcare advice.",
+    githubUrl: "https://github.com/viswadharshanwork/symptosense-404",
+    githubLabel: "View on GitHub",
+    deviceFrame: "desktop",
+  },
+  {
+    id: "macrofit-ai",
+    number: "03",
+    title: "MacroFit AI",
+    shortTitle: "MacroFit AI",
+    discipline: "apps-web",
+    category: "Android Application / AI / Health & Fitness",
+    status: "Under development",
+    development: "Independent project",
+    summary:
+      "Nutrition and fitness tracking Android app designed for gym users monitoring daily calories, protein, fibre, and weight-gain targets.",
+    overview:
+      "Independently designed and developed to help gym users stay consistent with daily food intake and nutrition goals. Currently under active development with core logging and macro tracking workflows already functioning.",
+    image: "/images/portfolio/project-macrofit.jpg",
+    imageAlt: "Minimalist smartphone displaying dark-mode fitness macro tracking rings on stone",
+    technologies: ["Android Development", "Firebase", "Nutrition Tracking"],
+    features: [
+      "Food logging workflow",
+      "Daily calorie tracking",
+      "Protein tracking",
+      "Fibre tracking",
+      "Personalized weight-gain targets",
+    ],
+    contributions: ["Designed and developed independently"],
+    deviceFrame: "mobile",
+  },
+  {
+    id: "smart-bolt",
+    number: "04",
+    title: "Smart Bolt That Predicts Its Own Loosening",
+    shortTitle: "Smart Bolt Monitor",
+    discipline: "embedded-iot",
+    category: "Embedded Systems / IoT / Intelligent Monitoring",
+    status: "Physical prototype tested",
+    development: "Team project",
+    summary:
+      "Vibration-based bolted joint monitoring prototype using ESP32 and MPU6050 to explore tight and loose condition alerts.",
+    overview:
+      "Built a physical smart bolt monitoring rig that applies controlled vibration to a bolted joint assembly while capturing motion data with an MPU6050 accelerometer and gyroscope. Explores peak, RMS, standard deviation, and frequency-domain features with live OLED readouts and LED/buzzer alerts.",
+    image: "/images/portfolio/project-smart-bolt.jpg",
+    imageAlt: "Precision stainless-steel bolt assembly with compact dark PCB vibration sensor module",
+    technologies: ["ESP32", "MPU6050", "L293D", "OLED Display", "LEDs", "Buzzer"],
+    hardware: [
+      "ESP32 microcontroller",
+      "MPU6050 accelerometer & gyroscope",
+      "L293D motor driver & DC vibration motor",
+      "OLED display, LEDs & buzzer",
+      "Mechanical bolt assembly",
+    ],
+    features: [
+      "Controlled vibration input & sensor-based motion tracking",
+      "Vibration feature extraction (peak, RMS, std dev, frequency-domain exploration)",
+      "Tight, loosening & loose condition classification concept",
+      "LED, buzzer alerts & OLED status display",
+    ],
+    contributions: [
+      "ESP32 programming",
+      "MPU6050 interfacing",
+      "Circuit connections",
+      "Buzzer & alert logic",
+      "Mechanical assembly, testing & debugging",
+    ],
+    disclaimer:
+      "Tested under tight and loose conditions. Systematic predictive accuracy and quantitative ML validation have not yet been established.",
+    deviceFrame: "hardware",
+  },
+  {
+    id: "fan-maintenance",
+    number: "05",
+    title: "Embedded Predictive Maintenance System for Fan Blade Dust Accumulation",
+    shortTitle: "Fan Dust Monitor",
+    discipline: "embedded-iot",
+    category: "Embedded Systems / Predictive Maintenance",
+    status: "Experimental prototype",
+    development: "Team project",
+    summary:
+      "Low-cost Arduino monitoring prototype exploring current and motion sensor signals associated with fan operating conditions.",
+    overview:
+      "Investigates how an Arduino UNO paired with ACS712 current sensing and MPU6050 motion tracking can monitor fan operating changes potentially linked to dust accumulation, providing threshold-based LED, buzzer, and Serial Monitor feedback.",
+    image: "/images/portfolio/project-fan-maintenance.jpg",
+    imageAlt: "Brushless cooling fan prototype wired to microcontroller and current sensor on studio desk",
+    technologies: ["Arduino UNO", "ACS712", "MPU6050", "LEDs", "Buzzer"],
+    hardware: [
+      "Arduino UNO",
+      "ACS712 current sensor",
+      "MPU6050 accelerometer & gyroscope",
+      "Green & red LEDs, active buzzer",
+    ],
+    features: [
+      "Current sensor data acquisition (ACS712)",
+      "Motion & acceleration monitoring (MPU6050)",
+      "Threshold-based alert logic with LEDs & active buzzer",
+      "Serial Monitor status output",
+    ],
+    contributions: [
+      "Arduino programming",
+      "Sensor interfacing & circuit connections",
+      "Alert logic & buzzer implementation",
+      "Testing, debugging & documentation",
+    ],
+    disclaimer:
+      "Demonstrated basic sensor acquisition and alert functionality. Actual dust detection and predictive accuracy are not yet validated with controlled clean-vs-dust-loaded experiments.",
+    deviceFrame: "hardware",
+  },
+  {
+    id: "solar-platform",
+    number: "06",
+    title: "AI-Based Solar Panel Orientation Platform",
+    shortTitle: "Solar Orientation Rig",
+    discipline: "robotics-energy",
+    category: "Robotics / Embedded Systems / Renewable Energy",
+    status: "In progress",
+    development: "Team project",
+    summary:
+      "Dual-axis solar tracking platform exploring energy-aware positioning that weighs generated power against actuator energy consumption.",
+    overview:
+      "Developing an intelligent dual-axis solar panel orientation rig driven by an ESP32-S3, dual MG996R servo motors, LDR light sensors, and an INA219 voltage/current sensor. Focuses on avoiding wasteful continuous actuation by evaluating net energy benefit.",
+    image: "/images/portfolio/project-solar-platform.jpg",
+    imageAlt: "Miniature dual-axis solar panel tracking gimbal frame casting soft studio shadows",
+    technologies: [
+      "ESP32-S3",
+      "MG996R Servos",
+      "INA219",
+      "LDR Sensors",
+      "OLED Display",
+    ],
+    hardware: [
+      "ESP32-S3 & dual-axis mechanical frame",
+      "Solar panel & two MG996R servo motors",
+      "INA219 voltage & current sensor",
+      "LDR light sensors & OLED display",
+    ],
+    features: [
+      "Ambient light condition sensing via LDR array",
+      "Pan and tilt orientation control via MG996R servos",
+      "Solar panel voltage, current & power calculation via INA219",
+      "OLED live telemetry display",
+    ],
+    conceptFormula: "Net Benefit = Additional Solar Power − Actuator Energy Consumption",
+    futureScope: [
+      "TinyML integration",
+      "Predictive light-position estimation",
+      "Energy-aware tracking",
+      "Weather-aware orientation",
+    ],
+    disclaimer:
+      "Project is still under development. AI-based predictive control and measured efficiency gains are planned future scope, not completed features.",
+    deviceFrame: "hardware",
+  },
+  {
+    id: "esp32-cam-lock",
+    number: "07",
+    title: "ESP32-CAM Face Detection Door Lock",
+    shortTitle: "ESP32-CAM Door Lock",
+    discipline: "embedded-iot",
+    category: "Embedded Systems / IoT / Security",
+    status: "Hardware project",
+    development: "Embedded exploration",
+    summary:
+      "Embedded security project exploring camera-based face detection and automated door-lock access control with an ESP32-CAM.",
+    overview:
+      "Focuses on integrating low-cost camera sensing with embedded microcontroller logic to trigger automated door-lock control workflows.",
+    image: "/images/portfolio/project-esp32-lock.jpg",
+    imageAlt: "Compact matte-black camera module inside anodized aluminum smart door lock enclosure",
+    technologies: ["ESP32-CAM", "Embedded C", "Face Detection", "IoT"],
+    features: [
+      "Camera module interfacing on ESP32-CAM",
+      "Face detection pipeline exploration",
+      "Embedded hardware integration",
+      "Door-lock automation logic",
+    ],
+    deviceFrame: "hardware",
+  },
+  {
+    id: "sleep-detection",
+    number: "08",
+    title: "Sleep Detection System",
+    shortTitle: "Sleep Detection",
+    discipline: "embedded-iot",
+    category: "Embedded Systems / Intelligent Monitoring",
+    status: "Hardware project",
+    development: "Embedded exploration",
+    summary:
+      "Intelligent embedded monitoring system focused on sensing sleep-related conditions and exploring alert mechanisms.",
+    overview:
+      "Applies sensor-based monitoring and embedded detection logic to identify sleep-related states and evaluate timely intelligent alert concepts.",
+    image: "/images/portfolio/project-sleep-detection.jpg",
+    imageAlt: "Minimal matte-charcoal bedside sensing module with subtle warm LED ambient ring",
+    technologies: ["Embedded C", "Sensors", "Monitoring Logic", "Alerts"],
+    features: [
+      "Sensor-based monitoring setup",
+      "Embedded detection logic",
+      "Intelligent alert concepts",
+    ],
+    deviceFrame: "hardware",
+  },
+  {
+    id: "solidworks-cad",
+    number: "09",
+    title: "SolidWorks Mechanical Designs",
+    shortTitle: "SolidWorks CAD",
+    discipline: "mechanical-cad",
+    category: "Mechanical Engineering / CAD",
+    status: "Ongoing collection",
+    development: "Personal CAD work",
+    summary:
+      "Personal 3D modelling and mechanical component design studies built in SolidWorks.",
+    overview:
+      "A growing personal collection of mechanical component designs, 3D assemblies, and visual studies created in SolidWorks alongside exposure to AutoCAD and 3D printing workflows in Ultimaker Cura and Meshmixer.",
+    image: "/images/portfolio/project-solidworks-cad.jpg",
+    imageAlt: "Studio isometric 3D CAD render of precision planetary gear bracket assembly",
+    technologies: ["SolidWorks", "3D Modelling", "CAD", "Mechanical Design"],
+    features: [
+      "Parametric 3D modelling in SolidWorks",
+      "Mechanical component & assembly design",
+      "Design visualization & print preparation",
+    ],
+    deviceFrame: "hardware",
+  },
+  {
+    id: "personal-websites",
+    number: "10",
+    title: "Personal Website Development Projects",
+    shortTitle: "Web Practice Builds",
+    discipline: "apps-web",
+    category: "Web Development",
+    status: "Personal learning projects",
+    development: "Self-directed practice",
+    summary:
+      "Practice and learning website concepts built for different fictional/sample organization styles to strengthen frontend and UI craft.",
+    overview:
+      "Built multiple responsive website demonstrations as personal learning exercises—exploring layout structure, typography, frontend components, and visual storytelling across distinct domains. These are practice projects, not commercial client engagements.",
+    image: "/images/portfolio/project-web-builds.jpg",
+    imageAlt: "Layered minimalist browser mockups representing coffee shop, water tech, and academy websites",
+    technologies: ["HTML", "CSS", "JavaScript", "React.js", "Responsive Design"],
+    features: [
+      "Website structure & editorial layout practice",
+      "Frontend development & responsive design concepts",
+      "Tailored UI design across hospitality, industrial, and education themes",
+    ],
+    subProjects: [
+      { name: "Lara Coffee and Creamery", focus: "Café & creamery website concept" },
+      { name: "HITECH AQUA", focus: "Water technology website concept" },
+      { name: "Evergreen Academy", focus: "Education & academy website concept" },
+    ],
+    disclaimer:
+      "Personal learning and practice projects — not confirmed commercial client engagements.",
+    githubUrl: "https://github.com/viswadharshanwork",
+    githubLabel: "Explore GitHub",
+    deviceFrame: "desktop",
+  },
+];
+
+export const SKILL_GROUPS: SkillGroup[] = [
+  {
+    id: "programming",
+    label: "Programming",
+    description: "Core languages for algorithms, embedded firmware, and interactive software.",
+    items: [
+      { name: "Python", level: "Advanced" },
+      { name: "Java", level: "Intermediate" },
+      { name: "C", level: "Beginner" },
+      { name: "C++", level: "Beginner" },
+      { name: "JavaScript", level: "Beginner" },
+    ],
+  },
+  {
+    id: "web-app",
+    label: "Web & App Development",
+    description: "Frontend, backend micro-frameworks, dashboards, and mobile app tooling.",
+    items: [
+      { name: "HTML", level: "Intermediate" },
+      { name: "CSS", level: "Beginner" },
+      { name: "React.js", level: "Beginner" },
+      { name: "Flask", level: "Beginner" },
+      { name: "Streamlit", level: "Beginner" },
+      { name: "Firebase", level: "Intermediate" },
+      { name: "Android Development", level: "Beginner" },
+    ],
+  },
+  {
+    id: "ai-ml",
+    label: "AI & Machine Learning",
+    description: "Data analysis, classical ML, deep learning foundations, and AI-assisted workflows.",
+    items: [
+      { name: "NumPy", level: "Intermediate" },
+      { name: "Pandas", level: "Beginner" },
+      { name: "Scikit-learn", level: "Beginner" },
+      { name: "TensorFlow", level: "Beginner" },
+      { name: "PyTorch", level: "Beginner" },
+      { name: "Generative AI & AI APIs", level: "Intermediate" },
+      { name: "Prompt Engineering", level: "Intermediate" },
+      { name: "Vibe Coding", level: "Intermediate" },
+    ],
+  },
+  {
+    id: "embedded",
+    label: "Embedded & Automation",
+    description: "Microcontrollers, industrial automation controllers, sensors, and IoT systems.",
+    items: [
+      { name: "Arduino", level: "Advanced" },
+      { name: "ESP32", level: "Advanced" },
+      { name: "STM32", level: "Advanced" },
+      { name: "Embedded C", level: "Intermediate" },
+      { name: "Sensors & Actuators", level: "Intermediate" },
+      { name: "Internet of Things", level: "Intermediate" },
+      { name: "PLC & SCADA", level: "Intermediate" },
+    ],
+  },
+  {
+    id: "mechanical",
+    label: "Mechanical Design",
+    description: "CAD modelling, engineering computation, and additive manufacturing preparation.",
+    items: [
+      { name: "SolidWorks", level: "Advanced" },
+      { name: "MATLAB", level: "Intermediate" },
+      { name: "AutoCAD", level: "Intermediate" },
+      { name: "3D Printing & Ultimaker Cura", level: "Intermediate" },
+      { name: "Meshmixer", level: "Intermediate" },
+    ],
+  },
+  {
+    id: "tools",
+    label: "Tools",
+    description: "Everyday version control, editor, OS, and video post-production tools.",
+    items: [
+      { name: "Git", level: "Intermediate" },
+      { name: "GitHub", level: "Intermediate" },
+      { name: "VS Code", level: "Advanced" },
+      { name: "Linux", level: "Intermediate" },
+      { name: "DaVinci Resolve", level: "Intermediate" },
+    ],
+  },
+];
+
+export const STORY_CHAPTERS: StoryChapter[] = [
+  {
+    id: "vit-journey",
+    year: "2026",
+    period: "2025 — 2029",
+    eyebrow: "CURRENT CHAPTER",
+    title: "B.Tech, Mechatronics & Automation",
+    org: "Vellore Institute of Technology (VIT), Chennai",
+    location: "Chennai, Tamil Nadu, India",
+    isNow: true,
+    glowLight: ["rgba(226, 122, 58, 0.24)", "rgba(92, 132, 202, 0.22)"],
+    glowDark: ["rgba(164, 85, 44, 0.30)", "rgba(60, 82, 120, 0.28)"],
+    bullets: [
+      "Second-year undergraduate combining mechanical engineering, electronics, automation, and software.",
+      "Coursework spanning Manufacturing Processes, Mechanical System Design, Intelligent Systems, AI/ML, PLCs, Embedded Systems & Electronics.",
+      "Also pursuing German Language (A1 level) alongside hands-on hardware and ML prototyping.",
+    ],
+    tags: ["VIT Chennai", "2025–2029", "German A1"],
+  },
+  {
+    id: "nptel-iot",
+    year: "2026",
+    period: "JUL — OCT 2026",
+    eyebrow: "CERTIFICATION · ELITE",
+    title: "Introduction to Internet of Things",
+    org: "NPTEL – IIT Kharagpur",
+    location: "12-week course · 4 credits",
+    glowLight: ["rgba(132, 174, 104, 0.24)", "rgba(92, 132, 202, 0.22)"],
+    glowDark: ["rgba(122, 134, 112, 0.30)", "rgba(60, 82, 120, 0.28)"],
+    bullets: [
+      "Earned an Elite certificate with a final score of 78%.",
+      "Achieved 25/25 in assignments and 52.5/75 in the proctored examination.",
+      "Reinforced sensor networks, IoT protocols, and embedded system integration fundamentals.",
+    ],
+    tags: ["Elite · 78%", "IIT Kharagpur", "IoT"],
+  },
+  {
+    id: "ipcs-plc",
+    year: "2026",
+    period: "30 MAY 2026",
+    eyebrow: "INDUSTRIAL AUTOMATION",
+    title: "Advanced PLC Program Professional",
+    org: "IPCS Global",
+    location: "Madurai · One-month training",
+    glowLight: ["rgba(178, 106, 148, 0.22)", "rgba(226, 122, 58, 0.22)"],
+    glowDark: ["rgba(74, 53, 64, 0.36)", "rgba(164, 85, 44, 0.26)"],
+    bullets: [
+      "Completed intensive one-month hands-on industrial automation training.",
+      "Worked across Allen-Bradley PLC, Delta HMI, Delta VFD, and InTouch SCADA platforms.",
+      "Bridged classroom mechatronics theory with practical industrial control logic.",
+    ],
+    tags: ["Allen-Bradley PLC", "Delta HMI & VFD", "InTouch SCADA"],
+  },
+  {
+    id: "python-cert",
+    year: "2025",
+    period: "COMPLETED",
+    eyebrow: "PROGRAMMING FOUNDATION",
+    title: "Python Programming Certification",
+    org: "Certificate details pending",
+    glowLight: ["rgba(226, 178, 70, 0.24)", "rgba(178, 142, 132, 0.22)"],
+    glowDark: ["rgba(214, 178, 110, 0.26)", "rgba(107, 92, 92, 0.30)"],
+    bullets: [
+      "Completed foundational Python programming certification supporting ML, scripting, and rapid prototyping.",
+      "Python serves as my primary language across data preprocessing, Scikit-learn, Streamlit, and automation.",
+    ],
+    tags: ["Python", "Completed"],
+  },
+  {
+    id: "sports",
+    year: "2024",
+    period: "ATHLETICS & COMPETITIONS",
+    eyebrow: "SPORTS & ACHIEVEMENTS",
+    title: "Competitive Tennis & Football",
+    org: "District, State & Inter-School Levels",
+    glowLight: ["rgba(226, 122, 58, 0.20)", "rgba(206, 138, 150, 0.24)"],
+    glowDark: ["rgba(164, 85, 44, 0.26)", "rgba(196, 176, 176, 0.22)"],
+    bullets: [
+      "Tennis: Participated in district-level and state-level matches.",
+      "Tennis: Won two local tennis tournaments.",
+      "Football: Winner of an Under-17 Sahodaya football match.",
+    ],
+    tags: ["Tennis · State & District", "2× Local Winner", "U-17 Football"],
+  },
+];
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    id: "nptel-iot",
+    title: "Introduction to Internet of Things",
+    organization: "NPTEL – IIT Kharagpur",
+    period: "July–October 2026",
+    badge: "Elite · 78%",
+    summary: "12-week certification covering IoT architectures, sensors, communication protocols, and embedded integration.",
+    details: [
+      "Final score: 78%",
+      "Assignment score: 25 / 25",
+      "Examination score: 52.5 / 75",
+      "Recommended credits: 4",
+    ],
+    pdfUrl: "/certificates/nptel-iot-certificate.pdf",
+    previewImage: "/certificates/previews/nptel-iot-preview.jpg",
+    previewAlt: "NPTEL IIT Kharagpur Introduction to Internet of Things Elite certificate awarded to Viswa Dharshan S",
+  },
+  {
+    id: "ipcs-plc",
+    title: "Advanced PLC Program Professional",
+    organization: "IPCS Global, Madurai",
+    period: "30 May 2026",
+    badge: "1-Month Training",
+    summary: "Hands-on industrial automation certification spanning PLC programming, drives, HMIs, and SCADA supervision.",
+    details: [
+      "PLC – Allen-Bradley",
+      "HMI – Delta",
+      "VFD – Delta",
+      "SCADA – InTouch",
+    ],
+    pdfUrl: "/certificates/plc-certificate.pdf",
+    previewImage: "/certificates/previews/plc-preview.jpg",
+    previewAlt: "IPCS Global Advanced PLC Program Professional certificate awarded to Viswa Dharshan S",
+  },
+  {
+    id: "python-cert",
+    title: "Python Programming Certification",
+    organization: "Livewire, Madurai, Anna Nagar",
+    period: "15 May – 22 Jul 2024 · Issued 09 Apr 2025",
+    badge: "Completed",
+    summary: "Course on Python (CADD Centre / NSDC Skill India partner) building foundations for ML, scripting, and application development.",
+    details: [
+      "Course title: Course on Python",
+      "Student ID: CO240618Z219662",
+      "Topics covered: Python Programming",
+    ],
+    pdfUrl: "/certificates/python-certificate.pdf",
+    previewImage: "/certificates/previews/python-preview.jpg",
+    previewAlt: "Livewire Course on Python completion certificate awarded to Viswa Dharshan S",
+  },
+];
+
+export const SPORTS_ACHIEVEMENTS = [
+  {
+    sport: "Tennis",
+    subtitle: "Singles & Competitive Circuit",
+    items: [
+      "Participated in district-level matches",
+      "Participated in state-level matches",
+      "Won two local tennis tournaments",
+    ],
+  },
+  {
+    sport: "Football",
+    subtitle: "Team Competition",
+    items: ["Winner of an Under-17 Sahodaya football match"],
+  },
+];

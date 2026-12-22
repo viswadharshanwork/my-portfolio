@@ -11,10 +11,19 @@ dist/
 
 # Environment
 .env
+.env.*
+!.env.example
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
+
+# Credentials & keys
+credentials*.json
+*.pem
+*.key
+*.p12
+*.pfx
 
 # Debug
 npm-debug.log*
