@@ -1,157 +1,89 @@
-<div align="center">
+# Viswa Dharshan S — Personal Portfolio
 
-# AI Website Cloner Template
+Personal portfolio website of **Viswa Dharshan S**, a second-year B.Tech **Mechatronics and Automation Engineering** student at **Vellore Institute of Technology (VIT), Chennai** (2025–2029), exploring AI/ML, robotics, embedded systems, automation, and software development.
 
-### Clone any website with one command
-
-Give your AI coding agent a URL and watch it recreate the website as a clean Next.js app.
-
-**Best results with [Claude Code](https://docs.anthropic.com/en/docs/claude-code) + Opus 5.5. Also supports Codex, Cursor, and OpenCode.**
-
-[![Use this template](https://img.shields.io/badge/Use_this_template-Create_your_copy-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/JCodesMore/ai-website-cloner-template/generate) [![Discord](https://img.shields.io/badge/Join_the_community-Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/hrTSX5yTpB)
-
-[Quick Start](#quick-start) · [Watch Demo](#demo) · [Supported Platforms](#supported-platforms)
-
-<a href="https://github.com/JCodesMore/ai-website-cloner-template/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License" /></a> <a href="https://github.com/JCodesMore/ai-website-cloner-template"><img src="https://img.shields.io/github/stars/JCodesMore/ai-website-cloner-template?style=flat" alt="Stars" /></a> <img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/JCodesMore/ai-website-cloner-template/badges/token-badge.json" alt="tokens" />
-
-  <a href="https://trendshift.io/repositories/24302?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-24302" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/24302" alt="JCodesMore%2Fai-website-cloner-template | Trendshift" width="250" height="55" /></a> <a href="https://www.star-history.com/jcodesmore/ai-website-cloner-template/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=JCodesMore/ai-website-cloner-template&amp;theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=JCodesMore/ai-website-cloner-template" /><img alt="Star History Global Rank" src="https://api.star-history.com/badge?repo=JCodesMore/ai-website-cloner-template" width="216" height="55" /></picture></a>
-
-</div>
+**Live Website:** [https://viswa-dharshan.vercel.app/](https://viswa-dharshan.vercel.app/)  
+**GitHub Repository:** [https://github.com/viswadharshanwork/my-portfolio](https://github.com/viswadharshanwork/my-portfolio)
 
 ---
 
-## Demo
+## Features
 
-[![Watch the demo](docs/design-references/comparison.png)](https://youtu.be/O669pVZ_qr0)
+- **Responsive Design:** Tailored layouts across desktop, tablet, and mobile viewports with zero horizontal overflow.
+- **Interactive Discipline Rooms:** Five architectural 3D doors (`AI & ML`, `Embedded & IoT`, `Robotics & Energy`, `Apps & Web`, and `Mechanical & CAD`) that filter projects inline or open dedicated room routes (`/projects/[discipline]`).
+- **Project Showcases & Case Studies:** Stacked editorial project cards with expandable detail modals, real evaluation metrics, hardware lists, honest prototype disclaimers, and GitHub links.
+- **Light & Dark Modes:** Persistent theme switching featuring a physics-driven pull cord on desktop/tablet and a compact header toggle on mobile.
+- **Interactive Profile Card:** 3D tiltable and flippable engineer pass highlighting academic background, interests, and links.
+- **Story Timeline:** Sticky odometer year timeline covering education, certifications, and sports achievements.
+- **Skills & Certifications:** Interactive category tabs (without meaningless percentage bars) and three certificate cards with actual rendered previews and full PDF viewing in a new tab.
+- **Contact Section & Modal:** Direct email copy button, topic selector, draft email composer (`mailto:`), GitHub, LinkedIn, and live local time (IST).
 
-> Click the image above to watch the full demo on YouTube.
+---
 
-## Quick Start
+## Featured Projects
 
-### 1. Set up your project
+1. **Online Fraud Detection Using Machine Learning** — Credit card transaction classification using Python, NumPy, Pandas, Scikit-learn, SMOTE, tuned Random Forest, and an interactive Streamlit interface.
+2. **SymptoSense: AI Symptom Analysis Assistant** — Hackathon health-awareness assistant built with React.js, rule-based logic, weighted ML refinement, and an AI Chat Doctor *(health-awareness tool, not a medical diagnosis system)*.
+3. **MacroFit AI** — Independently developed Android nutrition and fitness tracking app *(under development)* for food logging, calories, protein, fibre, and weight-gain targets.
+4. **Smart Bolt That Predicts Its Own Loosening** — Vibration-based bolted joint monitoring prototype built with ESP32, MPU6050, L293D, OLED display, LEDs, and buzzer.
+5. **Embedded Predictive Maintenance System** — Arduino UNO, ACS712, and MPU6050 prototype exploring fan operating condition monitoring associated with dust accumulation.
+6. **AI-Based Solar Panel Orientation Platform** — In-progress dual-axis solar tracking rig using ESP32-S3, MG996R servos, INA219, LDR sensors, and OLED display focused on net energy benefit.
+7. **Additional Engineering, CAD & Web Builds:**
+   - **ESP32-CAM Face Detection Door Lock** — Embedded security & access-control exploration.
+   - **Sleep Detection System** — Sensor-based intelligent monitoring concept.
+   - **SolidWorks Mechanical Designs** — Personal 3D modelling and CAD component studies.
+   - **Personal Website Development Projects** — Practice builds including *Lara Coffee and Creamery*, *HITECH AQUA*, and *Evergreen Academy*.
 
-**Recommended: ask your agent.** Paste this into Codex, Claude Code, or your coding agent:
-
-```text
-Set up https://github.com/JCodesMore/ai-website-cloner-template
-as a standalone project in a new folder on my computer.
-Ask me where to put it. Clone the repository, remove its origin remote,
-install dependencies, and run npm run check. Leave it ready for me
-to clone a website.
-```
-
-**Or create your own GitHub repository:**
-
-[![Use this template](https://img.shields.io/badge/Use_this_template-Create_your_copy-2ea44f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/JCodesMore/ai-website-cloner-template/generate)
-
-Give it a name and click **Create repository**. Then give your agent the new repository's link and ask it to clone it onto your computer, install dependencies, and run `npm run check`.
-
-### 2. Clone a website
-
-Open the project in your agent with browser access enabled. In Claude Code or Cursor, run:
-
-```text
-/clone-website https://example.com
-```
-
-Replace the URL with the website you want to recreate. Once it's built, ask your agent for any changes you want.
-
-## Supported Platforms
-
-| Agent                                                         | Status                     |
-| ------------------------------------------------------------- | -------------------------- |
-| [Claude Code](https://docs.anthropic.com/en/docs/claude-code) | **Recommended** — Opus 5.5 |
-| [Codex CLI](https://github.com/openai/codex)                  | Supported                  |
-| [OpenCode](https://opencode.ai/)                              | Supported                  |
-| [Cursor](https://cursor.com/)                                 | Supported                  |
-
-## Prerequisites
-
-- [Node.js](https://nodejs.org/) 24+
-- An AI coding agent (see [Supported Platforms](#supported-platforms))
+---
 
 ## Tech Stack
 
-- **Next.js 16** — App Router, React 19, TypeScript strict
-- **shadcn/ui** — Base UI primitives + Tailwind CSS v4
-- **Tailwind CSS v4** — oklch design tokens
-- **Lucide React** — default icons (replaced by extracted SVGs during cloning)
+- **Framework:** [Next.js](https://nextjs.org/) 16 (App Router, Turbopack)
+- **Library:** [React](https://react.dev/) 19
+- **Language:** [TypeScript](https://www.typescriptlang.org/) (strict mode)
+- **Styling:** [Tailwind CSS](https://tailwindcss.com/) v4 & CSS custom properties
+- **Icons:** [Lucide React](https://lucide.dev/) & custom inline brand SVGs
+- **Typography:** Onest & Geist Mono (`next/font/google`)
+- **Deployment:** [Vercel](https://vercel.com/)
 
-## How It Works
+---
 
-The `/clone-website` skill follows four steps:
+## Local Setup
 
-1. **Map** — map source URLs to local routes and preserve existing work.
-2. **Observe** — inspect desktop/mobile pages, extract real assets and fonts, and exercise alternate states.
-3. **Build** — implement editable components and working interactions; delegate independent sections when useful.
-4. **Compare** — review source and local pages at matched sizes/states, repair visible differences, and run the production check.
-
-Framer pages and animated sites have focused inspection guidance for responsive variants, media, sticky scenes, and scroll/time-driven motion. Direct HTTP or asset tools handle extraction where practical; browser comparisons establish appearance and behavior. Deliverables include route mappings, run instructions, comparison screenshots, and any remaining gaps.
-
-## Use Cases
-
-- **Platform migration** — rebuild a site you own from WordPress/Webflow/Squarespace into a modern Next.js codebase
-- **Lost source code** — your site is live but the repo is gone, the developer left, or the stack is legacy. Get the code back in a modern format
-- **Learning** — deconstruct how production sites achieve specific layouts, animations, and responsive behavior by working with real code
-
-## Not Intended For
-
-- **Phishing or impersonation** — this project must not be used for deceptive purposes, impersonation, or any activity that breaks the law.
-- **Passing off someone's design as your own** — logos, brand assets, and original copy belong to their owners.
-- **Violating terms of service** — some sites explicitly prohibit scraping or reproduction. Check first.
-
-## Project Structure
-
-```
-src/
-  app/              # Next.js routes
-  components/       # React components
-    ui/             # shadcn/ui primitives
-    sites/<site>/   # Source-specific components and extracted SVGs
-  lib/utils.ts      # cn() utility
-  types/            # TypeScript interfaces
-  hooks/            # Custom React hooks
-public/
-  sites/<site>/     # Source-specific images, fonts, videos, and other assets
-docs/
-  research/<site>/  # Page brief, asset map, and inspection evidence
-  design-references/ # Screenshots
-.agents/skills/
-  clone-website/    # Canonical skill and inspection reference
-.claude/commands/
-  clone-website.md  # Thin Claude Code bridge
-AGENTS.md           # Agent instructions (single source of truth)
-CLAUDE.md           # Claude Code config (imports AGENTS.md)
-```
-
-## Commands
+Prerequisites: **Node.js 24+** and **npm**.
 
 ```bash
-npm run dev    # Start dev server
-npm run build  # Production build
-npm run lint   # ESLint check
-npm run typecheck # TypeScript check
-npm run check  # Run lint + typecheck + build
+git clone https://github.com/viswadharshanwork/my-portfolio.git
+cd my-portfolio
+npm install
+npm run dev
 ```
 
-### If using docker
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+---
+
+## Verification Commands
 
 ```bash
-docker compose up app --build # build and run the app
-docker compose up dev --build # run the app in dev mode on port 3001
+npm run lint       # Run ESLint
+npm run typecheck  # Run TypeScript type checking (tsc --noEmit)
+npm run build      # Create a production build
+npm run check      # Run lint, typecheck, and build together
 ```
 
-## Agent Support
+---
 
-The project keeps one portable Agent Skill at `.agents/skills/clone-website/`. Codex, Cursor, and OpenCode read it directly. Claude Code uses the small command bridge at `.claude/commands/clone-website.md` so `/clone-website` and its arguments continue to work without exposing a duplicate skill to the other agents.
+## Contact
 
-## Star History
+- **Email:** [viswadharshanwork@gmail.com](mailto:viswadharshanwork@gmail.com)
+- **GitHub:** [https://github.com/viswadharshanwork](https://github.com/viswadharshanwork)
+- **LinkedIn:** [https://www.linkedin.com/in/viswa-dharshan-s-51038738b/](https://www.linkedin.com/in/viswa-dharshan-s-51038738b/)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JCodesMore/ai-website-cloner-template/charts/star-history-dark.svg" />
-  <img alt="Star History Chart" src="https://raw.githubusercontent.com/JCodesMore/ai-website-cloner-template/charts/star-history.svg" />
-</picture>
+---
 
-## License
+## Credits
 
-MIT
+This project started from [JCodesMore's AI Website Cloner Template](https://github.com/JCodesMore/ai-website-cloner-template) (MIT License), used as the initial Next.js starter framework and website inspection workflow during development. All portfolio identity, content, project documentation, generated project visuals, portrait photography, certificate PDF integrations, and custom components belong to Viswa Dharshan S.
+
+Licensed under the [MIT License](LICENSE).
