@@ -1,14 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import {
   AlertCircle,
   ArrowUpRight,
+  BarChart3,
+  BookOpen,
   Cpu,
+  Download,
   ExternalLink,
+  FileText,
+  FolderOpen,
   Layers,
+  Network,
   X,
 } from "lucide-react";
 import { GitHubIcon } from "./SocialIcons";
@@ -17,7 +24,52 @@ import {
   PROJECTS,
   type DisciplineId,
   type ProjectItem,
+  type ProjectResource,
+  type ProjectResourceType,
 } from "@/data/portfolio";
+
+const RESOURCE_META: Record<
+  ProjectResourceType,
+  { badge: string; actionLabel: string }
+> = {
+  "technical-doc": { badge: "Tech Doc", actionLabel: "Open Document" },
+  report: { badge: "Project Report", actionLabel: "Open Report" },
+  architecture: { badge: "Architecture", actionLabel: "View Diagram" },
+  circuit: { badge: "Circuit Diagram", actionLabel: "View Diagram" },
+  results: { badge: "Test Results", actionLabel: "View Results" },
+  github: { badge: "GitHub", actionLabel: "Open Repository" },
+  "live-demo": { badge: "Live Demo", actionLabel: "Open Live Demo" },
+};
+
+function ResourceIcon({ type }: { type: ProjectResourceType }) {
+  switch (type) {
+    case "technical-doc":
+      return <BookOpen className="size-4" />;
+    case "report":
+      return <FileText className="size-4" />;
+    case "architecture":
+      return <Network className="size-4" />;
+    case "circuit":
+      return <Cpu className="size-4" />;
+    case "results":
+      return <BarChart3 className="size-4" />;
+    case "github":
+      return <GitHubIcon className="size-4" />;
+    case "live-demo":
+      return <ExternalLink className="size-4" />;
+  }
+}
+
+function getResourceFileLabel(resource: ProjectResource): string {
+  const lower = resource.url.toLowerCase();
+  if (lower.endsWith(".pdf")) return "PDF";
+  if (lower.endsWith(".svg")) return "SVG";
+  if (lower.endsWith(".png")) return "PNG";
+  if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "JPG";
+  if (resource.type === "github") return "GitHub";
+  if (resource.type === "live-demo") return "Web";
+  return RESOURCE_META[resource.type].badge;
+}
 
 interface ProjectsShowcaseProps {
   selectedDiscipline: DisciplineId | "all";
@@ -298,14 +350,15 @@ export function ProjectsShowcase({
       </div>
 
       {/* Case Study / Detail Modal */}
-      {activeProject && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeProject.title}
-          onClick={() => setActiveProject(null)}
-          className="fixed inset-0 z-[78] flex items-end justify-center bg-black/60 p-0 backdrop-blur-sm sm:items-center sm:p-5"
-        >
+      {activeProject &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeProject.title}
+            onClick={() => setActiveProject(null)}
+            className="fixed inset-0 z-[78] flex items-end justify-center bg-black/60 p-0 backdrop-blur-sm sm:items-center sm:p-5"
+          >
           <div
             onClick={(e) => e.stopPropagation()}
             className="max-h-[90svh] w-full max-w-3xl overflow-y-auto rounded-t-[2rem] border border-border bg-[color:var(--panel)] p-6 text-foreground shadow-2xl sm:rounded-[2rem] sm:p-8"
@@ -457,6 +510,92 @@ export function ProjectsShowcase({
               </div>
             )}
 
+            {/* Project Resources (modal only — keeps cards uncluttered) */}
+            {activeProject.resources && activeProject.resources.length > 0 && (
+              <section
+                aria-labelledby="project-resources-heading"
+                className="mt-6"
+              >
+                <h4
+                  id="project-resources-heading"
+                  className="flex items-center gap-1.5 font-mono text-[11px] tracking-[0.12em] text-muted uppercase"
+                >
+                  <FolderOpen className="size-3.5" />
+                  <span>Project Resources</span>
+                </h4>
+
+                <div
+                  className={`mt-3 grid grid-cols-1 gap-3 ${
+                    activeProject.resources.length > 1 ? "sm:grid-cols-2" : ""
+                  }`}
+                >
+                  {activeProject.resources.map((resource) => {
+                    const meta = RESOURCE_META[resource.type];
+                    const fileLabel = getResourceFileLabel(resource);
+                    const isPdf = resource.url.toLowerCase().endsWith(".pdf");
+                    const isLocalAsset = resource.url.startsWith("/");
+
+                    return (
+                      <div
+                        key={`${resource.type}-${resource.url}`}
+                        className="group flex flex-col justify-between gap-3 rounded-2xl border border-border bg-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/30 hover:shadow-[0_12px_28px_-18px_rgba(26,24,24,0.3)]"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors group-hover:border-foreground/25">
+                              <ResourceIcon type={resource.type} />
+                            </span>
+                            <div className="flex flex-wrap items-center justify-end gap-1.5 font-mono text-[10px] tracking-[0.06em] uppercase">
+                              <span className="rounded-full border border-foreground/15 bg-background px-2.5 py-0.5 text-foreground/85">
+                                {meta.badge}
+                              </span>
+                              {(fileLabel.toLowerCase() !== meta.badge.toLowerCase() ||
+                                resource.fileSize) && (
+                                <span className="rounded-full border border-border bg-surface/60 px-2 py-0.5 text-muted">
+                                  {fileLabel}
+                                  {resource.fileSize ? ` · ${resource.fileSize}` : ""}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+
+                          <h5 className="mt-3 text-sm font-semibold leading-snug tracking-[-0.015em]">
+                            {resource.title}
+                          </h5>
+                          <p className="mt-1 text-xs leading-relaxed text-muted">
+                            {resource.description}
+                          </p>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2 pt-1">
+                          <a
+                            href={resource.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 text-[11px] font-medium text-primary-foreground transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40"
+                          >
+                            <span>{isPdf ? "View PDF" : meta.actionLabel}</span>
+                            <ExternalLink className="size-3" />
+                          </a>
+
+                          {isLocalAsset && (
+                            <a
+                              href={resource.url}
+                              download
+                              className="inline-flex items-center gap-1.5 rounded-full border border-foreground/20 bg-background px-3.5 py-1.5 text-[11px] font-medium text-foreground transition hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40"
+                            >
+                              <Download className="size-3" />
+                              <span>{isPdf ? "Download PDF" : "Download"}</span>
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            )}
+
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
               <div className="flex flex-wrap gap-1.5">
                 {activeProject.technologies.map((tech) => (
@@ -494,8 +633,9 @@ export function ProjectsShowcase({
               </div>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </section>
   );
 }

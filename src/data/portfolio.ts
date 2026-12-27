@@ -24,6 +24,23 @@ export interface ProjectMetric {
   value: string;
 }
 
+export type ProjectResourceType =
+  | "technical-doc"
+  | "report"
+  | "architecture"
+  | "circuit"
+  | "results"
+  | "github"
+  | "live-demo";
+
+export interface ProjectResource {
+  title: string;
+  description: string;
+  type: ProjectResourceType;
+  url: string;
+  fileSize?: string;
+}
+
 export interface ProjectItem {
   id: string;
   number: string;
@@ -52,6 +69,7 @@ export interface ProjectItem {
   githubLabel?: string;
   liveUrl?: string;
   liveLabel?: string;
+  resources?: ProjectResource[];
   deviceFrame: "desktop" | "mobile" | "hardware";
 }
 
@@ -293,6 +311,23 @@ export const PROJECTS: ProjectItem[] = [
       "Reported results from the project's Review 2 evaluation on its specific dataset and test split.",
     githubUrl: "https://github.com/viswadharshanwork/online-fraud-detection-ml",
     githubLabel: "View on GitHub",
+    resources: [
+      {
+        title: "Final Project Report",
+        description:
+          "14-page VIT Chennai report covering preprocessing, SMOTE experiments, Random Forest evaluation, and Streamlit app design.",
+        type: "report",
+        url: "/documents/projects/online-fraud-detection-report.pdf",
+        fileSize: "665 KB",
+      },
+      {
+        title: "GitHub Repository",
+        description:
+          "Source code, model training workflow, and Streamlit application repository.",
+        type: "github",
+        url: "https://github.com/viswadharshanwork/online-fraud-detection-ml",
+      },
+    ],
     deviceFrame: "desktop",
   },
   {
@@ -336,6 +371,15 @@ export const PROJECTS: ProjectItem[] = [
       "Health-awareness application only — not a medical diagnosis system or substitute for professional healthcare advice.",
     githubUrl: "https://github.com/viswadharshanwork/symptosense-404",
     githubLabel: "View on GitHub",
+    resources: [
+      {
+        title: "GitHub Repository",
+        description:
+          "React frontend, symptom analysis logic, and weighted ML refinement source code.",
+        type: "github",
+        url: "https://github.com/viswadharshanwork/symptosense-404",
+      },
+    ],
     deviceFrame: "desktop",
   },
   {
@@ -402,6 +446,16 @@ export const PROJECTS: ProjectItem[] = [
     ],
     disclaimer:
       "Tested under tight and loose conditions. Systematic predictive accuracy and quantitative ML validation have not yet been established.",
+    resources: [
+      {
+        title: "Project Presentation & Technical Deck",
+        description:
+          "10-slide Sensors & Signals deck covering methodology, hardware roles, I2C/L293D circuit connections, signal pipeline, and prototype hardware.",
+        type: "technical-doc",
+        url: "/documents/projects/smart-bolt-presentation.pdf",
+        fileSize: "902 KB",
+      },
+    ],
     deviceFrame: "hardware",
   },
   {
@@ -440,6 +494,16 @@ export const PROJECTS: ProjectItem[] = [
     ],
     disclaimer:
       "Demonstrated basic sensor acquisition and alert functionality. Actual dust detection and predictive accuracy are not yet validated with controlled clean-vs-dust-loaded experiments.",
+    resources: [
+      {
+        title: "Project Report",
+        description:
+          "17-page VIT Chennai report detailing the ACS712 and MPU6050 prototype, circuit setup, threshold alert logic, and validation limitations.",
+        type: "report",
+        url: "/documents/projects/fan-dust-predictive-maintenance-report.pdf",
+        fileSize: "562 KB",
+      },
+    ],
     deviceFrame: "hardware",
   },
   {
@@ -508,6 +572,16 @@ export const PROJECTS: ProjectItem[] = [
       "Face detection pipeline exploration",
       "Embedded hardware integration",
       "Door-lock automation logic",
+    ],
+    resources: [
+      {
+        title: "Smart Face Lock Project Report",
+        description:
+          "48-page B.Tech Multidisciplinary Engineering report covering system architecture, hardware wiring diagram, flowchart, UI screens, and test tables.",
+        type: "report",
+        url: "/documents/projects/esp32-cam-facelock-report.pdf",
+        fileSize: "1.2 MB",
+      },
     ],
     deviceFrame: "hardware",
   },
@@ -587,6 +661,15 @@ export const PROJECTS: ProjectItem[] = [
       "Personal learning and practice projects — not confirmed commercial client engagements.",
     githubUrl: "https://github.com/viswadharshanwork",
     githubLabel: "Explore GitHub",
+    resources: [
+      {
+        title: "GitHub Profile",
+        description:
+          "Repositories and practice web development experiments hosted under viswadharshanwork.",
+        type: "github",
+        url: "https://github.com/viswadharshanwork",
+      },
+    ],
     deviceFrame: "desktop",
   },
   {
@@ -620,6 +703,22 @@ export const PROJECTS: ProjectItem[] = [
       "Architecture diagram shown while a live CLI/dashboard screenshot is pending. File deletion, shell execution, and email sending are intentionally unavailable.",
     githubUrl: "https://github.com/viswadharshanwork/sentinel-ai",
     githubLabel: "View on GitHub",
+    resources: [
+      {
+        title: "System Architecture Diagram",
+        description:
+          "Vector diagram illustrating ingress validation, task planning, security gate, human approval interrupt, guarded tools, and local SQLite state.",
+        type: "architecture",
+        url: "/images/portfolio/project-sentinel-ai.svg",
+      },
+      {
+        title: "GitHub Repository",
+        description:
+          "LangGraph agent implementation, independent security engine, persistent memory, and tests.",
+        type: "github",
+        url: "https://github.com/viswadharshanwork/sentinel-ai",
+      },
+    ],
     deviceFrame: "hardware",
   },
   {
@@ -662,6 +761,15 @@ export const PROJECTS: ProjectItem[] = [
       "Shows the repository's own destination cover image (hero-coast.jpg), not a UI screenshot. Active trips persist in localStorage; no database or auth is included yet.",
     githubUrl: "https://github.com/viswadharshanwork/passage-ai-travel-planner",
     githubLabel: "View on GitHub",
+    resources: [
+      {
+        title: "GitHub Repository",
+        description:
+          "Next.js API routes, OSM discovery & ranking logic, MapLibre vector map, and OSRM routing code.",
+        type: "github",
+        url: "https://github.com/viswadharshanwork/passage-ai-travel-planner",
+      },
+    ],
     deviceFrame: "desktop",
   },
   {
@@ -703,6 +811,22 @@ export const PROJECTS: ProjectItem[] = [
     githubLabel: "View on GitHub",
     liveUrl: "https://echomark-six.vercel.app",
     liveLabel: "Live demo",
+    resources: [
+      {
+        title: "Live Demo",
+        description:
+          "Deployed acoustic classroom attendance web app with teacher broadcast and student microphone decode.",
+        type: "live-demo",
+        url: "https://echomark-six.vercel.app",
+      },
+      {
+        title: "GitHub Repository",
+        description:
+          "ggwave WebAssembly audio engine, React/Vite UI, and Appwrite realtime sync code.",
+        type: "github",
+        url: "https://github.com/viswadharshanwork/EchoMark",
+      },
+    ],
     deviceFrame: "desktop",
   },
   {
@@ -743,6 +867,15 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl:
       "https://github.com/viswadharshanwork/Aishwaryam-Vivaha-Mahal-Website-Design",
     githubLabel: "View on GitHub",
+    resources: [
+      {
+        title: "GitHub Repository",
+        description:
+          "Next.js venue layout, filterable gallery lightbox, date-enquiry flow, and centralised venue config.",
+        type: "github",
+        url: "https://github.com/viswadharshanwork/Aishwaryam-Vivaha-Mahal-Website-Design",
+      },
+    ],
     deviceFrame: "desktop",
   },
 ];
