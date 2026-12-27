@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
@@ -87,6 +87,8 @@ export function ProjectsShowcase({
   hideFilters = false,
 }: ProjectsShowcaseProps) {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+  const modalCloseBtnRef = useRef<HTMLButtonElement | null>(null);
+  const lastFocusedRef = useRef<HTMLElement | null>(null);
 
   const visibleProjects =
     selectedDiscipline === "all"
@@ -95,6 +97,8 @@ export function ProjectsShowcase({
 
   useEffect(() => {
     if (!activeProject) return;
+    lastFocusedRef.current = document.activeElement as HTMLElement | null;
+    modalCloseBtnRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setActiveProject(null);
     };
@@ -104,6 +108,7 @@ export function ProjectsShowcase({
     return () => {
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
+      lastFocusedRef.current?.focus();
     };
   }, [activeProject]);
 
@@ -127,13 +132,13 @@ export function ProjectsShowcase({
           </p>
         </div>
 
-        {/* Filter pills synced with the architectural doors */}
+        {/* Filter pills synced with the architectural doors (scrollable strip on mobile) */}
         {!hideFilters && (
-          <div className="mt-8 flex flex-wrap items-center gap-2 border-b border-border pb-6">
+          <div className="no-scrollbar -mx-5 mt-8 flex flex-nowrap items-center gap-2 overflow-x-auto border-b border-border px-5 pb-5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-6">
             <button
               type="button"
               onClick={() => onChangeDiscipline("all")}
-              className={`cursor-pointer rounded-full border px-4 py-2 font-mono text-xs font-medium transition ${
+              className={`min-h-[42px] shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-4 py-2 font-mono text-xs font-medium transition sm:min-h-0 ${
                 selectedDiscipline === "all"
                   ? "border-foreground bg-primary text-primary-foreground"
                   : "border-border bg-card text-foreground hover:bg-surface"
@@ -148,7 +153,7 @@ export function ProjectsShowcase({
                   key={d.id}
                   type="button"
                   onClick={() => onChangeDiscipline(d.id)}
-                  className={`inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 font-mono text-xs font-medium transition ${
+                  className={`inline-flex min-h-[42px] shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 font-mono text-xs font-medium transition sm:min-h-0 ${
                     active
                       ? "border-foreground bg-primary text-primary-foreground"
                       : "border-border bg-card text-foreground hover:bg-surface"
@@ -169,7 +174,7 @@ export function ProjectsShowcase({
         )}
 
         {/* Sticky stacked project cards matching reference /web-developer/ deck */}
-        <div className="mt-10 flex flex-col gap-8 sm:gap-10">
+        <div className="mt-8 flex flex-col gap-6 sm:mt-10 sm:gap-10">
           {visibleProjects.map((project, index) => {
             const reversed = index % 2 === 1;
             const discipline = DISCIPLINES.find(
@@ -181,9 +186,9 @@ export function ProjectsShowcase({
               <article
                 key={project.id}
                 style={{ top: stickyTop }}
-                className="group relative rounded-[28px] border border-border bg-card p-5 shadow-[0_20px_50px_-28px_rgba(26,24,24,0.22)] transition-shadow hover:shadow-[0_24px_56px_-24px_rgba(26,24,24,0.3)] sm:p-8 lg:sticky lg:p-10"
+                className="group relative rounded-[24px] border border-border bg-card p-4 shadow-[0_20px_50px_-28px_rgba(26,24,24,0.22)] transition-shadow hover:shadow-[0_24px_56px_-24px_rgba(26,24,24,0.3)] sm:rounded-[28px] sm:p-8 lg:sticky lg:p-10"
               >
-                <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10">
+                <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-10">
                   {/* Visual mockup column */}
                   <div
                     className={`lg:col-span-7 ${reversed ? "lg:order-2" : ""}`}
@@ -226,7 +231,7 @@ export function ProjectsShowcase({
                         <span>{project.status}</span>
                       </div>
 
-                      <h3 className="text-2xl font-semibold leading-[1.12] tracking-[-0.025em] sm:text-[1.9rem]">
+                      <h3 className="break-words text-[1.35rem] font-semibold leading-[1.15] tracking-[-0.025em] min-[360px]:text-2xl sm:text-[1.9rem]">
                         {project.title}
                       </h3>
 
@@ -298,11 +303,11 @@ export function ProjectsShowcase({
                     </div>
 
                     {/* Action buttons */}
-                    <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                    <div className="flex flex-wrap items-center gap-2 pt-2 sm:gap-2.5">
                       <button
                         type="button"
                         onClick={() => setActiveProject(project)}
-                        className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground transition hover:opacity-90"
+                        className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground transition hover:opacity-90 sm:min-h-0"
                       >
                         <span>Project details</span>
                         <ArrowUpRight className="size-3.5" />
@@ -313,7 +318,7 @@ export function ProjectsShowcase({
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-full border border-foreground/20 bg-background px-4 py-2.5 text-xs font-medium text-foreground transition hover:bg-surface"
+                          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-foreground/20 bg-background px-4 py-2.5 text-xs font-medium text-foreground transition hover:bg-surface sm:min-h-0"
                         >
                           <ExternalLink className="size-3.5" />
                           <span>{project.liveLabel ?? "Live demo"}</span>
@@ -324,8 +329,8 @@ export function ProjectsShowcase({
                         <a
                           href={project.githubUrl}
                           target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-full border border-foreground/20 bg-transparent px-4 py-2.5 text-xs font-medium text-foreground transition hover:bg-surface"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-foreground/20 bg-transparent px-4 py-2.5 text-xs font-medium text-foreground transition hover:bg-surface sm:min-h-0"
                         >
                           <GitHubIcon className="size-3.5" />
                           <span>{project.githubLabel ?? "GitHub"}</span>
@@ -357,35 +362,44 @@ export function ProjectsShowcase({
             aria-modal="true"
             aria-label={activeProject.title}
             onClick={() => setActiveProject(null)}
-            className="fixed inset-0 z-[78] flex items-end justify-center bg-black/60 p-0 backdrop-blur-sm sm:items-center sm:p-5"
+            className="animate-overlay-in fixed inset-0 z-[78] flex items-end justify-center bg-black/60 p-0 backdrop-blur-sm sm:items-center sm:p-5"
           >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[90svh] w-full max-w-3xl overflow-y-auto rounded-t-[2rem] border border-border bg-[color:var(--panel)] p-6 text-foreground shadow-2xl sm:rounded-[2rem] sm:p-8"
+            className="animate-sheet-in max-h-[94dvh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-t-[1.75rem] border border-border bg-[color:var(--panel)] text-foreground shadow-2xl sm:max-h-[90svh] sm:rounded-[2rem]"
           >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
-                  PROJECT {activeProject.number} · {activeProject.status}
-                </p>
-                <h3 className="mt-1.5 text-2xl font-bold tracking-[-0.025em] sm:text-3xl">
-                  {activeProject.title}
-                </h3>
-                <p className="mt-1 font-mono text-xs text-muted">
-                  {activeProject.category} · {activeProject.development}
-                </p>
+            {/* Sticky modal header so Close button stays reachable on mobile */}
+            <div className="sticky top-0 z-10 border-b border-border bg-[color:var(--panel)]/95 px-5 pb-4 pt-3 backdrop-blur-md sm:px-8 sm:pb-5 sm:pt-6">
+              <div
+                aria-hidden="true"
+                className="mx-auto mb-3 h-1 w-10 rounded-full bg-foreground/20 sm:hidden"
+              />
+              <div className="flex items-start justify-between gap-3 sm:gap-4">
+                <div className="min-w-0">
+                  <p className="font-mono text-[10px] tracking-[0.12em] text-muted uppercase sm:text-[11px] sm:tracking-[0.14em]">
+                    PROJECT {activeProject.number} · {activeProject.status}
+                  </p>
+                  <h3 className="mt-1 break-words text-xl font-bold leading-tight tracking-[-0.025em] min-[360px]:text-2xl sm:mt-1.5 sm:text-3xl">
+                    {activeProject.title}
+                  </h3>
+                  <p className="mt-1 break-words font-mono text-[11px] text-muted sm:text-xs">
+                    {activeProject.category} · {activeProject.development}
+                  </p>
+                </div>
+                <button
+                  ref={modalCloseBtnRef}
+                  type="button"
+                  onClick={() => setActiveProject(null)}
+                  aria-label="Close project details"
+                  className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border bg-card transition hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40 sm:size-9"
+                >
+                  <X className="size-4" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setActiveProject(null)}
-                aria-label="Close project details"
-                className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border bg-card transition hover:bg-surface"
-              >
-                <X className="size-4" />
-              </button>
             </div>
 
-            <div className="relative mt-5 aspect-[16/9] overflow-hidden rounded-2xl border border-border bg-surface">
+            <div className="px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-5 sm:px-8 sm:pb-8 sm:pt-6">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-border bg-surface">
               <Image
                 src={activeProject.image}
                 alt={activeProject.imageAlt}
@@ -572,19 +586,19 @@ export function ProjectsShowcase({
                             href={resource.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 text-[11px] font-medium text-primary-foreground transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40"
+                            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40 sm:min-h-0 sm:px-3.5 sm:py-1.5 sm:text-[11px]"
                           >
                             <span>{isPdf ? "View PDF" : meta.actionLabel}</span>
-                            <ExternalLink className="size-3" />
+                            <ExternalLink className="size-3.5 sm:size-3" />
                           </a>
 
                           {isLocalAsset && (
                             <a
                               href={resource.url}
                               download
-                              className="inline-flex items-center gap-1.5 rounded-full border border-foreground/20 bg-background px-3.5 py-1.5 text-[11px] font-medium text-foreground transition hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40"
+                              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-foreground/20 bg-background px-4 py-2 text-xs font-medium text-foreground transition hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40 sm:min-h-0 sm:px-3.5 sm:py-1.5 sm:text-[11px]"
                             >
-                              <Download className="size-3" />
+                              <Download className="size-3.5 sm:size-3" />
                               <span>{isPdf ? "Download PDF" : "Download"}</span>
                             </a>
                           )}
@@ -613,7 +627,7 @@ export function ProjectsShowcase({
                     href={activeProject.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-background px-5 py-2.5 text-xs font-medium text-foreground transition hover:bg-surface"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-foreground/20 bg-background px-5 py-2.5 text-xs font-medium text-foreground transition hover:bg-surface sm:min-h-0"
                   >
                     <ExternalLink className="size-3.5" />
                     <span>{activeProject.liveLabel ?? "Live demo"}</span>
@@ -623,14 +637,15 @@ export function ProjectsShowcase({
                   <a
                     href={activeProject.githubUrl}
                     target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground transition hover:opacity-90"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground transition hover:opacity-90 sm:min-h-0"
                   >
                     <GitHubIcon className="size-3.5" />
                     <span>{activeProject.githubLabel ?? "View on GitHub"}</span>
                   </a>
                 )}
               </div>
+            </div>
             </div>
           </div>
         </div>,

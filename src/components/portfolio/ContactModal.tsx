@@ -61,12 +61,16 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
       aria-modal="true"
       aria-label="Contact Viswa Dharshan S"
       onClick={onClose}
-      className="fixed inset-0 z-[75] flex items-end justify-center bg-black/55 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+      className="animate-overlay-in fixed inset-0 z-[75] flex items-end justify-center bg-black/55 p-0 backdrop-blur-sm sm:items-center sm:p-4"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[34rem] rounded-t-[2rem] border border-border bg-[color:var(--panel)] p-6 text-foreground shadow-2xl sm:rounded-[2rem] sm:p-8"
+        className="animate-sheet-in max-h-[92dvh] w-full max-w-[34rem] overflow-y-auto overscroll-contain rounded-t-[1.75rem] border border-border bg-[color:var(--panel)] p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-foreground shadow-2xl sm:rounded-[2rem] sm:p-8"
       >
+        <div
+          aria-hidden="true"
+          className="mx-auto mb-3 h-1 w-10 rounded-full bg-foreground/20 sm:hidden"
+        />
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
@@ -80,7 +84,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close contact dialog"
-            className="inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-foreground transition hover:bg-surface"
+            className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-foreground transition hover:bg-surface sm:size-9"
           >
             <X className="size-4" />
           </button>
@@ -97,7 +101,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
           <button
             type="button"
             onClick={copyEmail}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1 font-mono text-[11px] font-medium transition hover:bg-surface"
+            className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border border-border bg-background px-3.5 py-1.5 font-mono text-[11px] font-medium transition hover:bg-surface sm:min-h-0 sm:px-3 sm:py-1"
           >
             {copied ? (
               <>
@@ -126,7 +130,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
                   key={item}
                   type="button"
                   onClick={() => setTopic(item)}
-                  className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                  className={`min-h-[40px] cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition sm:min-h-0 ${
                     active
                       ? "border-foreground bg-primary text-primary-foreground"
                       : "border-border bg-card text-foreground hover:bg-surface"
@@ -146,14 +150,14 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
             value={senderName}
             onChange={(e) => setSenderName(e.target.value)}
             placeholder="Your name (optional)"
-            className="w-full rounded-xl border border-border bg-card px-4 py-2.5 text-sm outline-none transition placeholder:text-muted/70 focus:border-foreground/50"
+            className="w-full rounded-xl border border-border bg-card px-4 py-3 text-base outline-none transition placeholder:text-muted/70 focus:border-foreground/50 sm:py-2.5 sm:text-sm"
           />
           <textarea
             rows={3}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Short note about your idea, collaboration, or question..."
-            className="w-full resize-none rounded-xl border border-border bg-card px-4 py-2.5 text-sm outline-none transition placeholder:text-muted/70 focus:border-foreground/50"
+            className="w-full resize-none rounded-xl border border-border bg-card px-4 py-3 text-base outline-none transition placeholder:text-muted/70 focus:border-foreground/50 sm:py-2.5 sm:text-sm"
           />
         </div>
 
@@ -163,7 +167,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
               href={PROFILE.github}
               target="_blank"
               rel="noreferrer"
-              className="transition hover:text-foreground"
+              className="inline-flex min-h-[40px] items-center transition hover:text-foreground sm:min-h-0"
             >
               GitHub ↗
             </a>
@@ -171,7 +175,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
               href={PROFILE.linkedin}
               target="_blank"
               rel="noreferrer"
-              className="transition hover:text-foreground"
+              className="inline-flex min-h-[40px] items-center transition hover:text-foreground sm:min-h-0"
             >
               LinkedIn ↗
             </a>
@@ -179,7 +183,7 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
 
           <a
             href={mailtoHref}
-            className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition hover:opacity-90"
+            className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition hover:opacity-90 sm:min-h-0"
           >
             <span>Open email draft</span>
             <ArrowUpRight className="size-4" />

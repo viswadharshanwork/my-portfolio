@@ -11,9 +11,13 @@ interface DoorsSectionProps {
 
 export function DoorsSection({ onSelectDiscipline }: DoorsSectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const carouselRef = useRef<HTMLDivElement | null>(null);
+  const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const scrollRafRef = useRef<number>(0);
   const [revealed, setRevealed] = useState(false);
   const [hoveredId, setHoveredId] = useState<DisciplineId | null>(null);
   const [mobileActiveIdx, setMobileActiveIdx] = useState(0);
+  const [mobileOpenId, setMobileOpenId] = useState<DisciplineId | null>(null);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -42,6 +46,48 @@ export function DoorsSection({ onSelectDiscipline }: DoorsSectionProps) {
       target.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
+
+  const scrollToMobileDoor = (idx: number) => {
+    const track = carouselRef.current;
+    const slide = slideRefs.current[idx];
+    setMobileActiveIdx(idx);
+    setMobileOpenId(null);
+    if (!track || !slide) return;
+    const targetLeft =
+      slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2;
+    track.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: "smooth",
+    });
+  };
+
+  const handleMobileCarouselScroll = () => {
+    if (scrollRafRef.current) return;
+    scrollRafRef.current = window.requestAnimationFrame(() => {
+      scrollRafRef.current = 0;
+      const track = carouselRef.current;
+      if (!track) return;
+      const center = track.scrollLeft + track.clientWidth / 2;
+      let closestIdx = 0;
+      let minDist = Number.POSITIVE_INFINITY;
+      slideRefs.current.forEach((slide, idx) => {
+        if (!slide) return;
+        const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+        const dist = Math.abs(slideCenter - center);
+        if (dist < minDist) {
+          minDist = dist;
+          closestIdx = idx;
+        }
+      });
+      setMobileActiveIdx(closestIdx);
+    });
+  };
+
+  useEffect(() => {
+    return () => {
+      if (scrollRafRef.current) window.cancelAnimationFrame(scrollRafRef.current);
+    };
+  }, []);
 
   return (
     <section
@@ -108,7 +154,7 @@ export function DoorsSection({ onSelectDiscipline }: DoorsSectionProps) {
           <div className="flex items-center md:col-span-2 md:justify-end">
             <Link
               href={`/projects/${activeDiscipline.id}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-foreground/20 bg-card px-4 py-2 text-xs font-medium text-foreground transition hover:bg-primary hover:text-primary-foreground"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-foreground/20 bg-card px-4 py-2 text-xs font-medium text-foreground transition hover:bg-primary hover:text-primary-foreground sm:min-h-0"
             >
               <span>Open room</span>
               <ArrowRight className="size-3.5" />
@@ -207,62 +253,113 @@ export function DoorsSection({ onSelectDiscipline }: DoorsSectionProps) {
 
         {/* Mobile / Tablet horizontal scroll carousel */}
         <div className="mt-8 lg:hidden">
-          <div className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4">
-            {DISCIPLINES.map((discipline, idx) => (
-              <div
-                key={discipline.id}
-                className="w-[62vw] max-w-[230px] shrink-0 snap-center"
-              >
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileActiveIdx(idx);
-                    handleDoorClick(discipline.id);
+          <p className="mb-3 font-mono text-[11px] tracking-[0.1em] text-muted uppercase">
+            Swipe to browse · Tap a door to peek, tap again to filter
+          </p>
+          <div
+            ref={carouselRef}
+            onScroll={handleMobileCarouselScroll}
+            className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:-mx-10 sm:px-10"
+          >
+            {DISCIPLINES.map((discipline, idx) => {
+              const isOpen = mobileOpenId === discipline.id;
+              return (
+                <div
+                  key={discipline.id}
+                  ref={(el) => {
+                    slideRefs.current[idx] = el;
                   }}
-                  className="door-unit block w-full cursor-pointer text-left"
+                  className="w-[62vw] max-w-[220px] shrink-0 snap-center sm:w-[230px] sm:max-w-[230px]"
                 >
-                  <div className="door-casing aspect-[1/1.8] w-full">
-                    <div className="door-frame-interior h-full w-full">
-                      <div
-                        className="door-leaf"
-                        style={{ backgroundColor: discipline.doorColor }}
-                      >
-                        <div className="mx-auto mt-[32%] w-[78%] rounded-[4px] border border-[#D6B26E]/65 bg-[#1E1915]/60 px-2 py-2.5 text-center">
-                          <p className="font-mono text-[9px] tracking-[0.16em] text-[#E8D5AA]/85 uppercase">
-                            0{idx + 1} · {discipline.projectIds.length}{" "}
+                  <button
+                    type="button"
+                    aria-label={`${discipline.doorLabel} (${discipline.projectIds.length} projects). ${
+                      isOpen ? "Tap again to view projects." : "Tap to peek inside."
+                    }`}
+                    onClick={() => {
+                      if (mobileActiveIdx !== idx) {
+                        scrollToMobileDoor(idx);
+                        setMobileOpenId(discipline.id);
+                      } else if (!isOpen) {
+                        setMobileOpenId(discipline.id);
+                      } else {
+                        handleDoorClick(discipline.id);
+                      }
+                    }}
+                    className={`door-unit block w-full cursor-pointer text-left focus-visible:outline-none ${
+                      isOpen ? "is-open" : ""
+                    }`}
+                  >
+                    <div className="door-casing aspect-[1/1.75] w-full sm:aspect-[1/1.8]">
+                      <div className="door-frame-interior h-full w-full">
+                        {/* Room glow visible when tapped open */}
+                        <div className="absolute inset-0 flex flex-col items-center justify-center px-3 text-center">
+                          <span className="font-mono text-[10px] tracking-[0.16em] text-foreground/70 uppercase">
+                            {discipline.projectIds.length}{" "}
                             {discipline.projectIds.length === 1
-                              ? "build"
-                              : "builds"}
-                          </p>
-                          <p className="mt-0.5 text-xs font-semibold text-[#F6ECDA]">
-                            {discipline.doorLabel}
-                          </p>
+                              ? "project"
+                              : "projects"}
+                          </span>
+                          <span className="mt-1 text-xs font-semibold text-foreground/90">
+                            Tap to enter →
+                          </span>
                         </div>
-                        <div className="absolute right-[13%] top-[60%] flex size-5 items-center justify-center rounded-full bg-gradient-to-br from-[#E2C27D] to-[#98753C]">
-                          <div className="absolute right-2 h-1.5 w-6 rounded-full bg-[#E5C682]" />
+
+                        <div
+                          className="door-leaf"
+                          style={{
+                            backgroundColor: isOpen
+                              ? discipline.doorDark
+                              : discipline.doorColor,
+                          }}
+                        >
+                          <div className="mx-auto mt-[30%] w-[78%] rounded-[4px] border border-[#D6B26E]/65 bg-[#1E1915]/60 px-2 py-2.5 text-center">
+                            <p className="font-mono text-[9px] tracking-[0.14em] text-[#E8D5AA]/85 uppercase">
+                              0{idx + 1} · {discipline.projectIds.length}{" "}
+                              {discipline.projectIds.length === 1
+                                ? "build"
+                                : "builds"}
+                            </p>
+                            <p className="mt-0.5 text-xs font-semibold leading-tight text-[#F6ECDA]">
+                              {discipline.doorLabel}
+                            </p>
+                          </div>
+                          <div className="absolute right-[13%] top-[60%] flex size-5 items-center justify-center rounded-full bg-gradient-to-br from-[#E2C27D] to-[#98753C]">
+                            <div className="door-handle-lever absolute right-2 h-1.5 w-6 rounded-full bg-[#E5C682]" />
+                          </div>
+                          {isOpen && (
+                            <span className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#1A1818]/92 px-3 py-1 font-mono text-[9px] tracking-[0.1em] text-[#E8E4E0] uppercase shadow-lg">
+                              Tap again to view
+                            </span>
+                          )}
                         </div>
                       </div>
                     </div>
-                  </div>
-                </button>
-              </div>
-            ))}
+                  </button>
+                </div>
+              );
+            })}
           </div>
 
-          {/* Pagination dots */}
-          <div className="mt-2 flex items-center justify-center gap-2">
+          {/* Pagination dots with 44px touch targets */}
+          <div className="mt-1 flex items-center justify-center gap-0.5">
             {DISCIPLINES.map((discipline, idx) => (
               <button
                 key={discipline.id}
                 type="button"
                 aria-label={`Select ${discipline.doorLabel}`}
-                onClick={() => setMobileActiveIdx(idx)}
-                className={`h-1.5 cursor-pointer rounded-full transition-all ${
-                  mobileActiveIdx === idx
-                    ? "w-6 bg-foreground"
-                    : "w-1.5 bg-foreground/25"
-                }`}
-              />
+                aria-current={mobileActiveIdx === idx ? "true" : undefined}
+                onClick={() => scrollToMobileDoor(idx)}
+                className="inline-flex min-h-[44px] min-w-[36px] cursor-pointer items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40"
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-all duration-300 ${
+                    mobileActiveIdx === idx
+                      ? "w-6 bg-foreground"
+                      : "w-1.5 bg-foreground/30"
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </div>

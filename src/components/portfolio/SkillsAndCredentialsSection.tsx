@@ -57,12 +57,12 @@ export function SkillsAndCredentialsSection() {
             </div>
           </div>
 
-          {/* Interactive category pills */}
-          <div className="mt-8 flex flex-wrap gap-2">
+          {/* Interactive category pills (horizontal scroll strip on mobile) */}
+          <div className="no-scrollbar -mx-5 mt-8 flex flex-nowrap gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             <button
               type="button"
               onClick={() => setActiveGroup("all")}
-              className={`cursor-pointer rounded-full border px-4 py-2 font-mono text-xs font-medium transition ${
+              className={`min-h-[42px] shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-4 py-2 font-mono text-xs font-medium transition sm:min-h-0 ${
                 activeGroup === "all"
                   ? "border-foreground bg-primary text-primary-foreground"
                   : "border-border bg-card text-foreground hover:bg-surface"
@@ -77,7 +77,7 @@ export function SkillsAndCredentialsSection() {
                   key={group.id}
                   type="button"
                   onClick={() => setActiveGroup(group.id)}
-                  className={`cursor-pointer rounded-full border px-4 py-2 font-mono text-xs font-medium transition ${
+                  className={`min-h-[42px] shrink-0 cursor-pointer whitespace-nowrap rounded-full border px-4 py-2 font-mono text-xs font-medium transition sm:min-h-0 ${
                     active
                       ? "border-foreground bg-primary text-primary-foreground"
                       : "border-border bg-card text-foreground hover:bg-surface"
@@ -94,7 +94,7 @@ export function SkillsAndCredentialsSection() {
             {visibleGroups.map((group) => (
               <div
                 key={group.id}
-                className="flex flex-col justify-between rounded-[24px] border border-border bg-card p-6 transition hover:border-foreground/25"
+                className="flex flex-col justify-between rounded-[24px] border border-border bg-card p-5 transition hover:border-foreground/25 sm:p-6"
               >
                 <div>
                   <h3 className="text-lg font-semibold tracking-[-0.02em]">
@@ -195,7 +195,7 @@ export function SkillsAndCredentialsSection() {
                   </div>
                 </a>
 
-                <div className="flex flex-1 flex-col justify-between p-6">
+                <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
                   <div>
                     <div className="flex items-center justify-between gap-3">
                       <span className="inline-flex size-8 items-center justify-center rounded-full border border-border bg-background text-foreground">
@@ -239,7 +239,7 @@ export function SkillsAndCredentialsSection() {
                       href={cert.pdfUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/50"
+                      className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/50 sm:min-h-0"
                     >
                       <span>View Certificate</span>
                       <ExternalLink className="size-3.5" />

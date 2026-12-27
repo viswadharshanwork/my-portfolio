@@ -30,17 +30,17 @@ export function DisciplineRoomClient({
       <Navbar variant="subpage" onOpenContact={() => setContactOpen(true)} />
       <PullCord />
 
-      <main className="pt-28 sm:pt-36">
-        <section className="mx-auto max-w-[88rem] px-5 pb-8 sm:px-10 lg:px-16">
-          <div className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.14em] text-muted uppercase">
+      <main className="pt-[calc(5.5rem+env(safe-area-inset-top))] sm:pt-36">
+        <section className="mx-auto max-w-[88rem] px-5 pb-6 sm:px-10 sm:pb-8 lg:px-16">
+          <div className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-muted uppercase sm:text-xs sm:tracking-[0.14em]">
             <span
-              className="size-2.5 rounded-full"
+              className="size-2.5 shrink-0 rounded-full"
               style={{ backgroundColor: discipline.doorColor }}
             />
             <span>{discipline.subtitle}</span>
           </div>
 
-          <h1 className="mt-3 text-[clamp(2.4rem,7vw,5.6rem)] font-semibold leading-[0.96] tracking-[-0.035em]">
+          <h1 className="mt-3 break-words text-[clamp(2.1rem,8.5vw,5.6rem)] font-semibold leading-[0.98] tracking-[-0.035em]">
             {discipline.doorLabel}
           </h1>
 

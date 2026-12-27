@@ -105,18 +105,18 @@ export function StorySection() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-12">
           {/* Left Sticky Odometer Column */}
           <div className="md:col-span-5">
-            <div className="sticky top-[74px] z-20 -mx-5 border-b border-border bg-[color:var(--story-clock-bg)]/95 px-5 py-4 backdrop-blur-md md:top-[104px] md:mx-0 md:border-b-0 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none">
+            <div className="sticky top-[calc(var(--nav-h)+env(safe-area-inset-top))] z-20 -mx-5 border-b border-border bg-[color:var(--story-clock-bg)]/95 px-5 py-3 backdrop-blur-md md:top-[104px] md:mx-0 md:border-b-0 md:bg-transparent md:px-0 md:py-0 md:backdrop-blur-none">
               <p className="hidden font-mono text-xs tracking-[0.14em] text-muted uppercase md:block">
                 • MY STORY
               </p>
-              <h3 className="text-xl font-bold tracking-[-0.03em] md:mt-2 md:text-4xl lg:text-[2.9rem] lg:leading-[0.98]">
+              <h3 className="text-lg font-bold tracking-[-0.03em] min-[360px]:text-xl md:mt-2 md:text-4xl lg:text-[2.9rem] lg:leading-[0.98]">
                 Let&apos;s go back in time.
               </h3>
 
               {/* Huge rolling odometer year */}
               <div
                 aria-live="polite"
-                className="mt-2 flex items-center gap-0.5 text-[3.4rem] font-bold leading-none tracking-[-0.06em] tabular-nums sm:text-[4.6rem] md:mt-6 md:text-[6.2rem] lg:text-[8.2rem]"
+                className="mt-1.5 flex items-center gap-0.5 text-[2.6rem] font-bold leading-none tracking-[-0.06em] tabular-nums min-[360px]:text-[3rem] sm:text-[4.6rem] md:mt-6 md:text-[6.2rem] lg:text-[8.2rem]"
               >
                 {current.year.split("").map((d, i) => (
                   <OdometerDigit key={i} digit={d} />
@@ -170,7 +170,7 @@ export function StorySection() {
                     }}
                     data-chapter-index={idx}
                     onClick={() => setActiveIdx(idx)}
-                    className={`relative cursor-pointer rounded-3xl border border-border bg-card/85 p-6 transition-all duration-500 sm:p-7 ${
+                    className={`relative cursor-pointer rounded-2xl border border-border bg-card/85 p-5 transition-all duration-500 sm:rounded-3xl sm:p-7 ${
                       active
                         ? "opacity-100 shadow-[0_20px_48px_-28px_rgba(26,24,24,0.28)]"
                         : "opacity-55 hover:opacity-85"

@@ -59,19 +59,8 @@ export function PullCord() {
     const anchorY = 0;
     const baseLen = 96;
 
-    const render = () => {
+    const drawFrame = () => {
       const s = stateRef.current;
-      if (!s.dragging) {
-        // Gentle pendulum & spring return
-        const angAcc = -0.026 * s.angle - 0.08 * s.angularVel;
-        s.angularVel += angAcc;
-        s.angle += s.angularVel;
-
-        const pullAcc = -0.14 * s.pullOffset - 0.22 * s.pullVel;
-        s.pullVel += pullAcc;
-        s.pullOffset += s.pullVel;
-      }
-
       const totalLen = Math.max(58, baseLen + s.pullOffset);
       const bobX = anchorX + Math.sin(s.angle) * totalLen;
       const bobY = anchorY + Math.cos(s.angle) * totalLen;
@@ -160,12 +149,54 @@ export function PullCord() {
       ctx.fill();
 
       ctx.restore();
+    };
 
+    const render = () => {
+      const s = stateRef.current;
+      if (!s.dragging) {
+        // Gentle pendulum & spring return
+        const angAcc = -0.026 * s.angle - 0.08 * s.angularVel;
+        s.angularVel += angAcc;
+        s.angle += s.angularVel;
+
+        const pullAcc = -0.14 * s.pullOffset - 0.22 * s.pullVel;
+        s.pullVel += pullAcc;
+        s.pullOffset += s.pullVel;
+      }
+      drawFrame();
       rafId = window.requestAnimationFrame(render);
     };
 
-    rafId = window.requestAnimationFrame(render);
-    return () => window.cancelAnimationFrame(rafId);
+    const desktopMq = window.matchMedia("(min-width: 640px)");
+    const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const startOrStop = () => {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+      if (!desktopMq.matches) return;
+      drawFrame();
+      if (!reducedMq.matches) {
+        rafId = window.requestAnimationFrame(render);
+      }
+    };
+
+    startOrStop();
+    desktopMq.addEventListener("change", startOrStop);
+    reducedMq.addEventListener("change", startOrStop);
+    const themeObs = new MutationObserver(() => {
+      if (desktopMq.matches && reducedMq.matches) drawFrame();
+    });
+    themeObs.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-mode"],
+    });
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      desktopMq.removeEventListener("change", startOrStop);
+      reducedMq.removeEventListener("change", startOrStop);
+      themeObs.disconnect();
+    };
   }, []);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLButtonElement>) => {

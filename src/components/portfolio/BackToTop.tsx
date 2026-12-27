@@ -44,7 +44,7 @@ export function BackToTop() {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Scroll back to top"
-      className={`fixed bottom-5 right-5 z-40 inline-flex size-[52px] cursor-pointer items-center justify-center rounded-full shadow-lg transition-all duration-300 hover:scale-105 ${
+      className={`fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1.25rem,env(safe-area-inset-right))] z-40 inline-flex size-12 cursor-pointer items-center justify-center rounded-full shadow-lg transition-all duration-300 hover:scale-105 sm:size-[52px] ${
         onDarkFooter
           ? "bg-[#E8E4E0] text-[#1A1818]"
           : "bg-[#1A1818] text-[#E8E4E0] dark:bg-[#E8E4E0] dark:text-[#1A1818]"

@@ -33,7 +33,7 @@ export function FooterSection({ onOpenContact }: FooterSectionProps) {
 
   return (
     <div id="contact" className="relative z-20 -mt-8">
-      <footer className="rounded-t-[2rem] bg-[color:var(--sf-bg)] px-5 pb-10 pt-20 text-[color:var(--sf-fg)] sm:px-10 sm:pt-24 lg:px-16">
+      <footer className="rounded-t-[2rem] bg-[color:var(--sf-bg)] px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-16 text-[color:var(--sf-fg)] sm:px-10 sm:pb-10 sm:pt-24 lg:px-16">
         <div className="mx-auto max-w-[88rem]">
           {/* CTA block */}
           <div className="space-y-6">
@@ -60,7 +60,7 @@ export function FooterSection({ onOpenContact }: FooterSectionProps) {
               <button
                 type="button"
                 onClick={onOpenContact}
-                className="inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#E8E4E0] px-6 py-3 text-sm font-medium text-[#1A1818] transition hover:opacity-90"
+                className="inline-flex min-h-[46px] cursor-pointer items-center gap-2.5 rounded-full bg-[#E8E4E0] px-6 py-3 text-sm font-medium text-[#1A1818] transition hover:opacity-90 sm:min-h-0"
               >
                 <span>Get in touch</span>
                 <ArrowUpRight className="size-4" />
@@ -68,9 +68,9 @@ export function FooterSection({ onOpenContact }: FooterSectionProps) {
 
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-2 rounded-full border border-[#E8E4E0]/25 px-6 py-3 text-sm font-medium text-[#E8E4E0] transition hover:bg-[#E8E4E0]/10"
+                className="inline-flex min-h-[46px] max-w-full items-center gap-2 rounded-full border border-[#E8E4E0]/25 px-4 py-3 text-xs font-medium text-[#E8E4E0] transition hover:bg-[#E8E4E0]/10 sm:min-h-0 sm:px-6 sm:text-sm"
               >
-                <span>{PROFILE.email}</span>
+                <span className="break-all">{PROFILE.email}</span>
               </a>
             </div>
           </div>
@@ -81,12 +81,12 @@ export function FooterSection({ onOpenContact }: FooterSectionProps) {
               <p className="font-mono text-[11px] tracking-[0.14em] text-[#E8E4E0]/45 uppercase">
                 Disciplines
               </p>
-              <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
+              <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:gap-y-2.5">
                 {DISCIPLINES.map((d) => (
                   <Link
                     key={d.id}
                     href={`/projects/${d.id}`}
-                    className="text-[#E8E4E0]/80 transition hover:text-[#E8E4E0]"
+                    className="inline-block py-1 text-[#E8E4E0]/80 transition hover:text-[#E8E4E0] sm:py-0"
                   >
                     {d.doorLabel}
                   </Link>
@@ -98,11 +98,11 @@ export function FooterSection({ onOpenContact }: FooterSectionProps) {
               <p className="font-mono text-[11px] tracking-[0.14em] text-[#E8E4E0]/45 uppercase">
                 Navigate
               </p>
-              <ul className="mt-4 space-y-2.5 text-sm">
+              <ul className="mt-4 space-y-1.5 text-sm sm:space-y-2.5">
                 <li>
                   <Link
                     href="/#home"
-                    className="text-[#E8E4E0]/80 transition hover:text-[#E8E4E0]"
+                    className="inline-block py-1 text-[#E8E4E0]/80 transition hover:text-[#E8E4E0] sm:py-0"
                   >
                     Home
                   </Link>
@@ -110,7 +110,7 @@ export function FooterSection({ onOpenContact }: FooterSectionProps) {
                 <li>
                   <Link
                     href="/#projects"
-                    className="text-[#E8E4E0]/80 transition hover:text-[#E8E4E0]"
+                    className="inline-block py-1 text-[#E8E4E0]/80 transition hover:text-[#E8E4E0] sm:py-0"
                   >
                     Projects
                   </Link>
@@ -118,7 +118,7 @@ export function FooterSection({ onOpenContact }: FooterSectionProps) {
                 <li>
                   <Link
                     href="/#story"
-                    className="text-[#E8E4E0]/80 transition hover:text-[#E8E4E0]"
+                    className="inline-block py-1 text-[#E8E4E0]/80 transition hover:text-[#E8E4E0] sm:py-0"
                   >
                     My story
                   </Link>
@@ -126,7 +126,7 @@ export function FooterSection({ onOpenContact }: FooterSectionProps) {
                 <li>
                   <Link
                     href="/#skills"
-                    className="text-[#E8E4E0]/80 transition hover:text-[#E8E4E0]"
+                    className="inline-block py-1 text-[#E8E4E0]/80 transition hover:text-[#E8E4E0] sm:py-0"
                   >
                     Skills
                   </Link>
@@ -134,7 +134,7 @@ export function FooterSection({ onOpenContact }: FooterSectionProps) {
                 <li>
                   <Link
                     href="/#credentials"
-                    className="text-[#E8E4E0]/80 transition hover:text-[#E8E4E0]"
+                    className="inline-block py-1 text-[#E8E4E0]/80 transition hover:text-[#E8E4E0] sm:py-0"
                   >
                     Credentials
                   </Link>
@@ -184,7 +184,7 @@ export function FooterSection({ onOpenContact }: FooterSectionProps) {
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="inline-flex cursor-pointer items-center gap-1.5 text-[#E8E4E0]/75 transition hover:text-[#E8E4E0]"
+              className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 text-[#E8E4E0]/75 transition hover:text-[#E8E4E0] sm:min-h-0"
             >
               <span>Back to top</span>
               <ArrowUp className="size-3.5" />
