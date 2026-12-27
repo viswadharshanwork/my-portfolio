@@ -67,7 +67,7 @@ export function DoorsSection({ onSelectDiscipline }: DoorsSectionProps) {
 
           <p className="max-w-[34ch] text-sm leading-relaxed text-muted">
             Hover a door to peek inside, or click any room to jump straight into
-            its projects. Five disciplines, ten engineering builds.
+            its projects. Five disciplines, fourteen engineering builds.
           </p>
         </div>
 

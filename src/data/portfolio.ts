@@ -50,6 +50,8 @@ export interface ProjectItem {
   futureScope?: string[];
   githubUrl?: string;
   githubLabel?: string;
+  liveUrl?: string;
+  liveLabel?: string;
   deviceFrame: "desktop" | "mobile" | "hardware";
 }
 
@@ -149,18 +151,18 @@ export const DISCIPLINES: DisciplineMeta[] = [
     id: "ai-ml",
     doorLabel: "AI & ML",
     shortLabel: "AI & ML",
-    subtitle: "INTELLIGENT SOFTWARE & DATA MODELS",
-    tagline: "Machine learning systems, imbalanced classification, and explainable interfaces.",
+    subtitle: "INTELLIGENT SOFTWARE, AGENTS & DATA MODELS",
+    tagline: "Machine learning systems, guarded AI agents, and grounded LLM applications.",
     doorColor: "#2C3E57",
     doorDark: "#223044",
     accentHex: "#5C84CA",
     highlights: [
+      "Sentinel AI: LangGraph agent with independent security & HITL approvals",
+      "Passage: Gemini + OpenStreetMap itineraries with MapLibre & OSRM",
       "Credit card fraud detection with Random Forest & SMOTE",
-      "Weighted ML-refined symptom awareness assistant",
-      "Interactive Streamlit & React.js interfaces",
-      "Transparent metrics & honest evaluation limits",
+      "SymptoSense weighted ML-refined symptom awareness assistant",
     ],
-    projectIds: ["fraud-detection", "symptosense"],
+    projectIds: ["fraud-detection", "symptosense", "sentinel-ai", "passage"],
   },
   {
     id: "embedded-iot",
@@ -205,18 +207,18 @@ export const DISCIPLINES: DisciplineMeta[] = [
     id: "apps-web",
     doorLabel: "Apps & Web",
     shortLabel: "Apps & Web",
-    subtitle: "MOBILE APPS & FRONTEND PRACTICE BUILDS",
-    tagline: "Practical Android nutrition tracking and responsive website explorations.",
+    subtitle: "FULL-STACK WEB, AUDIO & MOBILE BUILDS",
+    tagline: "Web Audio apps, responsive venue sites, Android tracking, and UI builds.",
     doorColor: "#A4552C",
     doorDark: "#8A4624",
     accentHex: "#E27A3A",
     highlights: [
-      "MacroFit AI Android app (in development)",
-      "Lara Coffee and Creamery website concept",
-      "HITECH AQUA & Evergreen Academy builds",
-      "Personal practice & responsive UI learning",
+      "EchoMark: acoustic classroom attendance with ggwave & Appwrite",
+      "Aishwaryam Vivaha Mahal: responsive Next.js wedding venue site",
+      "MacroFit AI Android nutrition tracker (in development)",
+      "Personal practice builds & responsive frontend explorations",
     ],
-    projectIds: ["macrofit-ai", "personal-websites"],
+    projectIds: ["macrofit-ai", "personal-websites", "echomark", "aishwaryam-mahal"],
   },
   {
     id: "mechanical-cad",
@@ -585,6 +587,162 @@ export const PROJECTS: ProjectItem[] = [
       "Personal learning and practice projects — not confirmed commercial client engagements.",
     githubUrl: "https://github.com/viswadharshanwork",
     githubLabel: "Explore GitHub",
+    deviceFrame: "desktop",
+  },
+  {
+    id: "sentinel-ai",
+    number: "11",
+    title: "Sentinel AI",
+    shortTitle: "Sentinel AI",
+    discipline: "ai-ml",
+    category: "AI Agents / AI Security",
+    status: "Open-source repository",
+    development: "Independent project",
+    summary:
+      "LangGraph agent built with Google Gemini where an independent, deterministic security engine authorizes every tool call outside model policy.",
+    overview:
+      "Sentinel AI routes natural-language requests through a LangGraph workflow backed by an isolated security layer in src/sentinel_ai/security/. The permission registry, argument/path validation, workspace boundary checks, risk classification (LOW / MEDIUM / HIGH), secret redaction, and audit logging never accept model instructions as security policy. Medium-risk actions such as file creation pause at a LangGraph interrupt for exact-argument, single-use human approval before execution.",
+    image: "/images/portfolio/project-sentinel-ai.svg",
+    imageAlt: "Sentinel AI architecture diagram illustrating ingress validation, task planning, security gate, human approval interrupt, guarded tools, and local SQLite state",
+    technologies: ["Python", "LangGraph", "Google Gemini", "SQLite"],
+    features: [
+      "Independent permission registry with immutable tool rules & fail-closed blocking",
+      "Argument/schema validation, workspace boundary checks & secret redaction",
+      "Human-in-the-loop approval via LangGraph interrupt with expiry & single-use binding",
+      "Bounded JSON task planner (max 5 tasks, dependency $ref, max 3 replans)",
+      "Workspace-local SQLite persistent memory with conflict flagging & expiry",
+      "Structured audit logging across checkpoints-v2, approvals & memory databases",
+    ],
+    contributions: [
+      "Sole contributor on GitHub (architecture, security engine, memory, planning & tests)",
+    ],
+    disclaimer:
+      "Architecture diagram shown while a live CLI/dashboard screenshot is pending. File deletion, shell execution, and email sending are intentionally unavailable.",
+    githubUrl: "https://github.com/viswadharshanwork/sentinel-ai",
+    githubLabel: "View on GitHub",
+    deviceFrame: "hardware",
+  },
+  {
+    id: "passage",
+    number: "12",
+    title: "Passage – AI Travel Planner",
+    shortTitle: "Passage",
+    discipline: "ai-ml",
+    category: "AI / Full-stack Web Development",
+    status: "Open-source repository",
+    development: "Independent project",
+    summary:
+      "Travel planner combining bounded OpenStreetMap place discovery, Zod-validated Gemini itineraries, MapLibre vector maps, OSRM routing, and budget tracking.",
+    overview:
+      "Passage separates factual discovery from language generation: Photon/Nominatim autocomplete and bounded Overpass queries fetch real places across 18 categories, a deterministic 100-point rubric ranks candidates using verifiable OSM metadata (wikidata, wikipedia, heritage, proximity) without invented ratings, and Gemini generates structured multi-day itineraries grounded strictly in supplied placeIds. Works keyless via OpenFreeMap tiles and OSRM routing, with optional Google Maps/Routes integration.",
+    image: "/images/portfolio/project-passage.jpg",
+    imageAlt: "Coastal town destination photograph from the Passage repository used as a project cover",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Gemini",
+      "MapLibre",
+      "OpenStreetMap",
+      "OSRM",
+    ],
+    features: [
+      "Destination autocomplete via Photon/Nominatim with stale-request abort handling",
+      "Overpass place discovery across 18 categories with deduplication & diversity balancing",
+      "Zod-validated multi-day Gemini itineraries grounded to real OSM placeIds",
+      "Stop add/edit/delete/pin/reorder plus per-day or full-trip regeneration",
+      "Interactive MapLibre GL + OpenFreeMap vector map with OSRM route distance/duration",
+      "5-category budget breakdown separating known estimates from planning allowances",
+    ],
+    contributions: [
+      "Sole contributor on GitHub (API routes, ranking logic, map/routing integration & UI)",
+    ],
+    disclaimer:
+      "Shows the repository's own destination cover image (hero-coast.jpg), not a UI screenshot. Active trips persist in localStorage; no database or auth is included yet.",
+    githubUrl: "https://github.com/viswadharshanwork/passage-ai-travel-planner",
+    githubLabel: "View on GitHub",
+    deviceFrame: "desktop",
+  },
+  {
+    id: "echomark",
+    number: "13",
+    title: "EchoMark – Sound-Based Classroom Attendance",
+    shortTitle: "EchoMark",
+    discipline: "apps-web",
+    category: "Full-stack Development / Web Audio",
+    status: "Live demo deployed",
+    development: "Independent project",
+    summary:
+      "Acoustic attendance system where teachers broadcast rotating 6-digit codes via speaker chimes and students decode them locally in WebAssembly.",
+    overview:
+      "EchoMark uses vendored ggwave v0.4.0 (WebAssembly) and the Web Audio API to transmit compact 14-byte payloads (EM|<PREFIX>|<CODE>) over audible or ultrasonic audio frames. Student microphones decode frames locally on-device—raw audio is never recorded or uploaded. Verified check-ins sync live to the teacher dashboard via Appwrite TablesDB & Realtime, with a localStorage + BroadcastChannel demo fallback when Appwrite credentials are omitted.",
+    image: "/images/portfolio/project-echomark.png",
+    imageAlt: "EchoMark live web application home view showing acoustic classroom attendance interface",
+    technologies: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "ggwave",
+      "WebAssembly",
+      "Web Audio API",
+      "Appwrite",
+    ],
+    features: [
+      "Teacher speaker broadcast with Auto-Repeat, volume scaling & protocol picker",
+      "Rotating 6-digit attendance codes with 15s–60s intervals & 20s grace window",
+      "On-device student microphone decoding via ggwave WebAssembly (no audio uploads)",
+      "Real-time canvas waveform visualizer driven by Web Audio AnalyserNode",
+      "Live attendance roster with duplicate prevention & RFC 4180 CSV export",
+      "Appwrite TablesDB/Realtime sync plus Local Demo Mode via BroadcastChannel",
+    ],
+    contributions: [
+      "Sole contributor on GitHub (audio engine, teacher/student flows & Appwrite sync)",
+    ],
+    githubUrl: "https://github.com/viswadharshanwork/EchoMark",
+    githubLabel: "View on GitHub",
+    liveUrl: "https://echomark-six.vercel.app",
+    liveLabel: "Live demo",
+    deviceFrame: "desktop",
+  },
+  {
+    id: "aishwaryam-mahal",
+    number: "14",
+    title: "Aishwaryam Vivaha Mahal",
+    shortTitle: "Aishwaryam Mahal",
+    discipline: "apps-web",
+    category: "Web Development / UI Design",
+    status: "Completed frontend repository",
+    development: "Independent project",
+    summary:
+      "Mobile-first single-page wedding venue website with centralised config, filterable lightbox gallery, Google Map directions, and validated date enquiry.",
+    overview:
+      "Built for Aishwaryam Vivaha Mahal in Purasaiwakkam, Chennai, with a single centralised config file (src/config/venue.ts) holding copy, gallery paths, contact actions, and explicit [PLACEHOLDER] markers for unconfirmed venue specifications so no capacity or pricing details are guessed. Includes accessible Framer Motion reveals, EventVenue JSON-LD schema, sticky mobile action bar, and a Formspree date-enquiry form with WhatsApp fallback.",
+    image: "/images/portfolio/project-aishwaryam-mahal.jpg",
+    imageAlt: "Wedding hall interior photograph from the Aishwaryam Vivaha Mahal repository used as a project cover",
+    technologies: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion",
+    ],
+    features: [
+      "Centralised venue configuration with honest placeholders for unconfirmed specs",
+      "Filterable gallery (All, Hall, Dining, Rooms, Decor) with keyboard lightbox modal",
+      "Events, facilities & review sections plus embedded Google Map directions",
+      "Validated Formspree date-enquiry form with pre-filled WhatsApp fallback",
+      "Fixed mobile bottom action bar (Call, WhatsApp, Directions)",
+      "Reduced-motion Framer Motion reveals & EventVenue JSON-LD SEO schema",
+    ],
+    contributions: [
+      "Sole contributor on GitHub (Next.js layout, gallery lightbox, enquiry flow & config)",
+    ],
+    disclaimer:
+      "Shows the repository's own hall hero photo (hero-hall.jpg), not a full UI screenshot. Unconfirmed venue details remain explicitly marked as placeholders in the repo.",
+    githubUrl:
+      "https://github.com/viswadharshanwork/Aishwaryam-Vivaha-Mahal-Website-Design",
+    githubLabel: "View on GitHub",
     deviceFrame: "desktop",
   },
 ];

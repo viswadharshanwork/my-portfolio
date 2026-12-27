@@ -7,6 +7,7 @@ import {
   AlertCircle,
   ArrowUpRight,
   Cpu,
+  ExternalLink,
   Layers,
   X,
 } from "lucide-react";
@@ -30,7 +31,7 @@ export function ProjectsShowcase({
   selectedDiscipline,
   onChangeDiscipline,
   title = "Selected engineering & software work",
-  subtitle = "Ten builds across machine learning, embedded systems, robotics, CAD, mobile apps, and frontend practice — documented honestly with real scope and limits.",
+  subtitle = "Fourteen builds across AI agents, machine learning, web audio, full-stack web, embedded systems, robotics, and CAD — documented honestly with real scope and limits.",
   hideFilters = false,
 }: ProjectsShowcaseProps) {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
@@ -149,6 +150,7 @@ export function ProjectsShowcase({
                           src={project.image}
                           alt={project.imageAlt}
                           fill
+                          unoptimized={project.image.endsWith(".svg")}
                           sizes="(max-width: 1024px) 100vw, 55vw"
                           priority={index < 2}
                           className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
@@ -254,6 +256,18 @@ export function ProjectsShowcase({
                         <ArrowUpRight className="size-3.5" />
                       </button>
 
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-foreground/20 bg-background px-4 py-2.5 text-xs font-medium text-foreground transition hover:bg-surface"
+                        >
+                          <ExternalLink className="size-3.5" />
+                          <span>{project.liveLabel ?? "Live demo"}</span>
+                        </a>
+                      )}
+
                       {project.githubUrl && (
                         <a
                           href={project.githubUrl}
@@ -323,6 +337,7 @@ export function ProjectsShowcase({
                 src={activeProject.image}
                 alt={activeProject.imageAlt}
                 fill
+                unoptimized={activeProject.image.endsWith(".svg")}
                 sizes="(max-width: 768px) 100vw, 720px"
                 className="object-cover"
               />
@@ -453,17 +468,30 @@ export function ProjectsShowcase({
                   </span>
                 ))}
               </div>
-              {activeProject.githubUrl && (
-                <a
-                  href={activeProject.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground transition hover:opacity-90"
-                >
-                  <GitHubIcon className="size-3.5" />
-                  <span>{activeProject.githubLabel ?? "View on GitHub"}</span>
-                </a>
-              )}
+              <div className="flex flex-wrap items-center gap-2">
+                {activeProject.liveUrl && (
+                  <a
+                    href={activeProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-background px-5 py-2.5 text-xs font-medium text-foreground transition hover:bg-surface"
+                  >
+                    <ExternalLink className="size-3.5" />
+                    <span>{activeProject.liveLabel ?? "Live demo"}</span>
+                  </a>
+                )}
+                {activeProject.githubUrl && (
+                  <a
+                    href={activeProject.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-medium text-primary-foreground transition hover:opacity-90"
+                  >
+                    <GitHubIcon className="size-3.5" />
+                    <span>{activeProject.githubLabel ?? "View on GitHub"}</span>
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         </div>
