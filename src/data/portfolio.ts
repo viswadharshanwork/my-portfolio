@@ -182,6 +182,7 @@ export const DISCIPLINES: DisciplineMeta[] = [
     doorDark: "#223044",
     accentHex: "#5C84CA",
     highlights: [
+      "ForestGuard AI: Sentinel-2 U-Net & NDVI forest change detection dashboard",
       "Odor Explorer: OpenPOM 10-model MPNN web lab across 138 scent descriptors",
       "Sentinel AI: LangGraph agent with independent security & HITL approvals",
       "Passage: Gemini + OpenStreetMap itineraries with MapLibre & OSRM",
@@ -194,6 +195,7 @@ export const DISCIPLINES: DisciplineMeta[] = [
       "sentinel-ai",
       "passage",
       "odor-explorer",
+      "forestguard-ai",
     ],
   },
   {
@@ -1046,6 +1048,93 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     deviceFrame: "hardware",
+  },
+  {
+    id: "forestguard-ai",
+    number: "17",
+    publishedAt: "2026-12-29",
+    title: "ForestGuard AI",
+    shortTitle: "ForestGuard AI",
+    discipline: "ai-ml",
+    category: "AI / Geospatial / Deep Learning",
+    status: "Live demo deployed",
+    development: "Independent project",
+    summary:
+      "Sentinel-2 satellite forest monitoring and change detection dashboard combining NDVI analysis, an experimental PyTorch U-Net model, and interactive Leaflet maps.",
+    overview:
+      "Turns pairs of Sentinel-2 observations (bundled offline Acre, Brazil imagery, live Earth Search STAC queries, or uploaded multispectral GeoTIFFs) into georeferenced disturbance candidates. Aligns rasters on a shared 10 m metric grid via Rasterio, masks cloud/shadow/invalid pixels using scene-classification data, and supports both NDVI vegetation thresholding and a CPU-capable U-Net tree-cover segmentation model trained on ESA WorldCover 2021 labels. Includes SQLite history, alert review states, swipe/side-by-side comparison, and multi-format evidence exports.",
+    image: "/images/portfolio/project-forestguard-ai.png",
+    imageAlt:
+      "ForestGuard AI dashboard showing the Acre Sentinel-2 satellite map with potential loss polygons, coverage metrics, and observation quality panel",
+    technologies: [
+      "Python",
+      "FastAPI",
+      "PyTorch",
+      "U-Net",
+      "Rasterio",
+      "SQLAlchemy",
+      "React",
+      "TypeScript",
+      "Vite",
+      "Leaflet",
+      "Tailwind CSS",
+    ],
+    features: [
+      "Offline Acre Sentinel-2 sample (2021 vs 2024), live Earth Search STAC search & GeoTIFF upload",
+      "Dual analysis modes: NDVI vegetation thresholding & experimental PyTorch U-Net tree-cover model",
+      "Cloud/shadow quality masking on a shared 10 m metric grid with patch filtering & area math",
+      "Interactive Leaflet map with synchronized swipe/side-by-side views, layers & opacity controls",
+      "Disturbance alert review workflow, SQLite analysis history & run compatibility checks",
+      "PDF preview/download plus CSV, GeoJSON, PNG & GeoTIFF exports with light/dark/system themes",
+    ],
+    contributions: [
+      "Sole contributor on GitHub (FastAPI geospatial backend, U-Net pipeline, React/Leaflet dashboard, tests & CI)",
+    ],
+    metrics: [
+      { label: "Held-out IoU", value: "86.60%" },
+      { label: "Dice / F1", value: "92.82%" },
+      { label: "Precision", value: "93.89%" },
+      { label: "Recall", value: "91.77%" },
+    ],
+    metricsNote:
+      "Held-out pixel segmentation metrics against ESA WorldCover 2021 v200 reference labels on the Acre test crop (same acquisition). Does not establish cross-region transfer or disturbance-detection accuracy.",
+    disclaimer:
+      "Experimental regional model — NDVI responds broadly to green vegetation (including crops/seasonality) and independent evidence is needed to confirm deforestation. Contains modified Copernicus Sentinel data (2021, 2024); Render free-tier API may cold-start.",
+    githubUrl: "https://github.com/viswadharshanwork/ForestGuard-AI",
+    githubLabel: "View on GitHub",
+    liveUrl: "https://forestguard-ai-rose.vercel.app/",
+    liveLabel: "Live demo",
+    resources: [
+      {
+        title: "Live Demo",
+        description:
+          "Deployed React dashboard backed by the FastAPI geospatial API on Render (cold-starts may take a moment).",
+        type: "live-demo",
+        url: "https://forestguard-ai-rose.vercel.app/",
+      },
+      {
+        title: "Project Report",
+        description:
+          "Detailed methodology, Acre 2021–2024 NDVI measurements, U-Net evaluation notes, and known limitations.",
+        type: "technical-doc",
+        url: "https://github.com/viswadharshanwork/ForestGuard-AI/blob/main/docs/PROJECT_REPORT.md",
+      },
+      {
+        title: "Architecture Documentation",
+        description:
+          "System data flow covering STAC/GeoTIFF ingestion, Rasterio alignment, U-Net inference, SQLite history, and API endpoints.",
+        type: "architecture",
+        url: "https://github.com/viswadharshanwork/ForestGuard-AI/blob/main/docs/ARCHITECTURE.md",
+      },
+      {
+        title: "GitHub Repository",
+        description:
+          "MIT-licensed FastAPI backend, PyTorch U-Net code, React/Leaflet frontend, offline sample rasters, and CI checks.",
+        type: "github",
+        url: "https://github.com/viswadharshanwork/ForestGuard-AI",
+      },
+    ],
+    deviceFrame: "desktop",
   },
 ];
 

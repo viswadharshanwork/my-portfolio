@@ -97,7 +97,7 @@ export function ProjectsShowcase({
   selectedDiscipline,
   onChangeDiscipline,
   title = "Selected engineering & software work",
-  subtitle = "Sixteen builds across AI agents, cheminformatics, machine learning, web audio, full-stack web, embedded systems, robotics, and CAD — documented honestly with real scope and limits.",
+  subtitle = "Seventeen builds across AI agents, geospatial deep learning, cheminformatics, machine learning, web audio, full-stack web, embedded systems, robotics, and CAD — documented honestly with real scope and limits.",
   hideFilters = false,
 }: ProjectsShowcaseProps) {
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
