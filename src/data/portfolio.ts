@@ -175,12 +175,19 @@ export const DISCIPLINES: DisciplineMeta[] = [
     doorDark: "#223044",
     accentHex: "#5C84CA",
     highlights: [
+      "Odor Explorer: OpenPOM 10-model MPNN web lab across 138 scent descriptors",
       "Sentinel AI: LangGraph agent with independent security & HITL approvals",
       "Passage: Gemini + OpenStreetMap itineraries with MapLibre & OSRM",
       "Credit card fraud detection with Random Forest & SMOTE",
       "SymptoSense weighted ML-refined symptom awareness assistant",
     ],
-    projectIds: ["fraud-detection", "symptosense", "sentinel-ai", "passage"],
+    projectIds: [
+      "fraud-detection",
+      "symptosense",
+      "sentinel-ai",
+      "passage",
+      "odor-explorer",
+    ],
   },
   {
     id: "embedded-iot",
@@ -192,6 +199,7 @@ export const DISCIPLINES: DisciplineMeta[] = [
     doorDark: "#3B2933",
     accentHex: "#B26A94",
     highlights: [
+      "DeskBuddy: XIAO ESP32-S3 Sense OLED companion, CAD & simulation",
       "ESP32, Arduino UNO & STM32 prototyping",
       "Vibration & current sensing (MPU6050, ACS712)",
       "ESP32-CAM face detection door lock exploration",
@@ -202,6 +210,7 @@ export const DISCIPLINES: DisciplineMeta[] = [
       "fan-maintenance",
       "esp32-cam-lock",
       "sleep-detection",
+      "deskbuddy",
     ],
   },
   {
@@ -877,6 +886,143 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     deviceFrame: "desktop",
+  },
+  {
+    id: "odor-explorer",
+    number: "15",
+    title: "Odor Explorer",
+    shortTitle: "Odor Explorer",
+    discipline: "ai-ml",
+    category: "AI / Cheminformatics / Full-stack Web",
+    status: "Open-source repository",
+    development: "Independent project",
+    summary:
+      "Interactive full-stack web lab to predict, compare, and reverse-search molecular odor profiles across 138 scent descriptors using OpenPOM, RDKit, FastAPI, and Next.js.",
+    overview:
+      "Built on top of the open-source OpenPOM 10-model Message Passing Neural Network (MPNN) ensemble (replication of Lee et al., Science 2023). Accepts any single-component SMILES string, renders a live RDKit 2D SVG with physicochemical properties, predicts 138 olfactory descriptors with ensemble ±standard deviation, compares two molecules via cosine similarity and overlaid radar charts, and reverse-searches 4,983 curated GoodScents/Leffingwell molecules using precomputed float16 vectors.",
+    image: "/images/portfolio/project-odor-explorer.png",
+    imageAlt:
+      "Odor Explorer web lab screenshots showing SMILES prediction UI alongside the Eugenol vs Vanillin overlaid shared-notes radar chart",
+    technologies: [
+      "Next.js 15",
+      "TypeScript",
+      "Tailwind CSS",
+      "Recharts",
+      "FastAPI",
+      "Python",
+      "OpenPOM",
+      "PyTorch",
+      "RDKit",
+      "Docker",
+    ],
+    features: [
+      "Predict view with 16 aroma presets, SMILES validation & live RDKit 2D SVG rendering",
+      "Physicochemical properties (Formula, MW, LogP, TPSA, HBD/HBA, Ring Count) & LRU cache",
+      "Ensemble bar chart (Top 8 / 12 / 20 / 30 with ±std deviation) & top-8 radar chart",
+      "Searchable 138-descriptor table with one-click JSON / TXT copy and download",
+      "Side-by-side Compare page with cosine similarity, dual radar overlay & score deltas",
+      "Reverse search across 4,983 GoodScents/Leffingwell molecules + Docker Compose setup",
+    ],
+    contributions: [
+      "Sole contributor on GitHub (FastAPI ML/RDKit backend, precomputed search index, Next.js UI & Docker setup)",
+    ],
+    disclaimer:
+      "Independent web interface built on open-source OpenPOM pretrained weights and dataset (credit: Barsainyan et al. 2023; Lee et al., Science 2023). Runs locally or via Docker — no public deployment configured.",
+    githubUrl: "https://github.com/viswadharshanwork/odor-explorer",
+    githubLabel: "View on GitHub",
+    resources: [
+      {
+        title: "Build & Verification Report",
+        description:
+          "6-page report covering OpenPOM 10-model inference checks, FastAPI endpoints, 4,983-molecule search index, pytest 11/11 results, Next.js routes, and Docker setup.",
+        type: "report",
+        url: "/documents/projects/odor-explorer-report.pdf",
+        fileSize: "1.1 MB",
+      },
+      {
+        title: "GitHub Repository",
+        description:
+          "FastAPI + OpenPOM/RDKit backend, Next.js 15 frontend, Docker Compose setup, tests, and real UI screenshots.",
+        type: "github",
+        url: "https://github.com/viswadharshanwork/odor-explorer",
+      },
+    ],
+    deviceFrame: "desktop",
+  },
+  {
+    id: "deskbuddy",
+    number: "16",
+    title: "DeskBuddy",
+    shortTitle: "DeskBuddy",
+    discipline: "embedded-iot",
+    category: "Embedded Systems / CAD / Simulation",
+    status: "Preliminary build & simulated",
+    development: "Independent project",
+    summary:
+      "XIAO ESP32-S3 Sense desk companion combining animated OLED expressions, clock/weather/indoor pages, a 60 s timer, parametric 60 mm CAD enclosure, and a Tinkered simulation report.",
+    overview:
+      "Preliminary desktop companion centered on the Seeed XIAO ESP32-S3 Sense with a shared I2C bus (SSD1306 128×64 OLED + SHT40 sensor), TTP223 capacitive touch pad, momentary page button, passive piezo buzzer, and DPDT standby switch for protected 1S LiPo charging over USB-C. Includes a parametric 60 × 60 × 60 mm four-part enclosure (front shell, back cover, flush screen bezel, page plunger) exported as STEP/STL files plus a documented Tinkered simulation.",
+    image: "/images/portfolio/project-deskbuddy.png",
+    imageAlt:
+      "DeskBuddy Tinkered simulation showing XIAO ESP32-S3 breadboard OLED countdown completion next to the 60 mm X-ray CAD fit-check assembly",
+    technologies: [
+      "ESP32-S3",
+      "C++",
+      "Arduino",
+      "PlatformIO",
+      "SSD1306 OLED",
+      "SHT40",
+      "TTP223",
+      "Python CAD",
+      "STEP / STL",
+    ],
+    hardware: [
+      "Seeed XIAO ESP32-S3 Sense & 2.4 GHz U.FL antenna",
+      "SSD1306 128×64 I2C OLED & SHT40 sensor (GPIO1 / GPIO2)",
+      "TTP223 active-high touch pad (GPIO4) & page button (GPIO5)",
+      "Passive piezo buzzer (GPIO6) & DPDT standby slide switch",
+      "Protected 1S 4.2 V LiPo pack charged via USB-C",
+    ],
+    features: [
+      "Multi-tap touch expressions (1 / 2 / 3+ taps within 600 ms → happy, surprised, angry)",
+      "5 OLED pages: animated eyes, NTP clock, Open-Meteo weather, indoor SHT40 & 60 s timer",
+      "Long-press timer start/cancel with piezo alert & Serial Wi-Fi setup (no embedded secrets)",
+      "Dual firmware setup: Arduino sketch (DeskBuddy.ino) & PlatformIO projects (XIAO / Tinkered)",
+      "Parametric 60 × 60 × 60 mm enclosure generator (CAD/generate.py) with STEP / STL exports",
+      "Documented Tinkered simulation verifying OLED pages, touch grouping & countdown",
+    ],
+    contributions: [
+      "Sole contributor on GitHub (ESP32-S3 firmware, wiring plan, parametric CAD scripts & simulation report)",
+    ],
+    disclaimer:
+      "Preliminary build: Tinkered simulation was not rerun on physical XIAO hardware, Serial commands/night mode were blocked in simulation, and enclosure clearances must be measured before battery installation.",
+    githubUrl: "https://github.com/viswadharshanwork/DeskBuddy",
+    githubLabel: "View on GitHub",
+    resources: [
+      {
+        title: "Tinkered Update Report",
+        description:
+          "11-page report covering the XIAO ESP32-S3 wiring table, BME280/SW1 substitutes, PlatformIO build results, simulation tests, CAD status, screenshots, and open issues.",
+        type: "report",
+        url: "/documents/projects/deskbuddy-tinkered-update-report.pdf",
+        fileSize: "1.3 MB",
+      },
+      {
+        title: "60 mm Enclosure CAD & Parts Guide",
+        description:
+          "Documentation for the 4-part parametric STEP/STL enclosure, print notes, and fit-check envelope.",
+        type: "architecture",
+        url: "https://github.com/viswadharshanwork/DeskBuddy/blob/main/CAD/README.md",
+      },
+      {
+        title: "GitHub Repository",
+        description:
+          "Arduino & PlatformIO firmware, Python CAD scripts, STEP/STL exports, and simulation screenshots.",
+        type: "github",
+        url: "https://github.com/viswadharshanwork/DeskBuddy",
+      },
+    ],
+    deviceFrame: "hardware",
   },
 ];
 
