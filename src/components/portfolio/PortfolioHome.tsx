@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { DisciplineId } from "@/data/portfolio";
+import type { ProjectFilter } from "./ProjectsShowcase";
 import { BackToTop } from "./BackToTop";
 import { ContactModal } from "./ContactModal";
 import { DoorsSection } from "./DoorsSection";
@@ -15,9 +15,8 @@ import { SkillsAndCredentialsSection } from "./SkillsAndCredentialsSection";
 import { StorySection } from "./StorySection";
 
 export function PortfolioHome() {
-  const [selectedDiscipline, setSelectedDiscipline] = useState<
-    DisciplineId | "all"
-  >("all");
+  const [selectedDiscipline, setSelectedDiscipline] =
+    useState<ProjectFilter>("all");
   const [contactOpen, setContactOpen] = useState(false);
   const [profileCardOpen, setProfileCardOpen] = useState(false);
 

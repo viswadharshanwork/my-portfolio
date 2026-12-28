@@ -69,6 +69,7 @@ export interface ProjectItem {
   githubLabel?: string;
   liveUrl?: string;
   liveLabel?: string;
+  publishedAt?: string;
   resources?: ProjectResource[];
   deviceFrame: "desktop" | "mobile" | "hardware";
 }
@@ -271,6 +272,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "fraud-detection",
     number: "01",
+    publishedAt: "2026-12-22",
     title: "Online Fraud Detection Using Machine Learning",
     shortTitle: "Fraud Detection ML",
     discipline: "ai-ml",
@@ -342,6 +344,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "symptosense",
     number: "02",
+    publishedAt: "2026-12-22",
     title: "SymptoSense: AI Symptom Analysis Assistant",
     shortTitle: "SymptoSense AI",
     discipline: "ai-ml",
@@ -394,6 +397,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "macrofit-ai",
     number: "03",
+    publishedAt: "2026-12-22",
     title: "MacroFit AI",
     shortTitle: "MacroFit AI",
     discipline: "apps-web",
@@ -420,6 +424,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "smart-bolt",
     number: "04",
+    publishedAt: "2026-12-22",
     title: "Smart Bolt That Predicts Its Own Loosening",
     shortTitle: "Smart Bolt Monitor",
     discipline: "embedded-iot",
@@ -470,6 +475,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "fan-maintenance",
     number: "05",
+    publishedAt: "2026-12-22",
     title: "Embedded Predictive Maintenance System for Fan Blade Dust Accumulation",
     shortTitle: "Fan Dust Monitor",
     discipline: "embedded-iot",
@@ -518,6 +524,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "solar-platform",
     number: "06",
+    publishedAt: "2026-12-22",
     title: "AI-Based Solar Panel Orientation Platform",
     shortTitle: "Solar Orientation Rig",
     discipline: "robotics-energy",
@@ -563,6 +570,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "esp32-cam-lock",
     number: "07",
+    publishedAt: "2026-12-22",
     title: "ESP32-CAM Face Detection Door Lock",
     shortTitle: "ESP32-CAM Door Lock",
     discipline: "embedded-iot",
@@ -597,6 +605,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "sleep-detection",
     number: "08",
+    publishedAt: "2026-12-22",
     title: "Sleep Detection System",
     shortTitle: "Sleep Detection",
     discipline: "embedded-iot",
@@ -620,6 +629,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "solidworks-cad",
     number: "09",
+    publishedAt: "2026-12-22",
     title: "SolidWorks Mechanical Designs",
     shortTitle: "SolidWorks CAD",
     discipline: "mechanical-cad",
@@ -643,6 +653,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "personal-websites",
     number: "10",
+    publishedAt: "2026-12-22",
     title: "Personal Website Development Projects",
     shortTitle: "Web Practice Builds",
     discipline: "apps-web",
@@ -684,6 +695,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "sentinel-ai",
     number: "11",
+    publishedAt: "2026-12-27",
     title: "Sentinel AI",
     shortTitle: "Sentinel AI",
     discipline: "ai-ml",
@@ -733,6 +745,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "passage",
     number: "12",
+    publishedAt: "2026-12-27",
     title: "Passage – AI Travel Planner",
     shortTitle: "Passage",
     discipline: "ai-ml",
@@ -784,6 +797,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "echomark",
     number: "13",
+    publishedAt: "2026-12-27",
     title: "EchoMark – Sound-Based Classroom Attendance",
     shortTitle: "EchoMark",
     discipline: "apps-web",
@@ -841,6 +855,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "aishwaryam-mahal",
     number: "14",
+    publishedAt: "2026-12-27",
     title: "Aishwaryam Vivaha Mahal",
     shortTitle: "Aishwaryam Mahal",
     discipline: "apps-web",
@@ -890,6 +905,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "odor-explorer",
     number: "15",
+    publishedAt: "2026-12-28",
     title: "Odor Explorer",
     shortTitle: "Odor Explorer",
     discipline: "ai-ml",
@@ -952,6 +968,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "deskbuddy",
     number: "16",
+    publishedAt: "2026-12-28",
     title: "DeskBuddy",
     shortTitle: "DeskBuddy",
     discipline: "embedded-iot",

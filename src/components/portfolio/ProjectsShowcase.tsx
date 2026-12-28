@@ -9,6 +9,7 @@ import {
   ArrowUpRight,
   BarChart3,
   BookOpen,
+  Clock,
   Cpu,
   Download,
   ExternalLink,
@@ -71,9 +72,22 @@ function getResourceFileLabel(resource: ProjectResource): string {
   return RESOURCE_META[resource.type].badge;
 }
 
+export type ProjectFilter = DisciplineId | "all" | "recent";
+
+function formatPublishedDate(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!y || !m || !d) return iso;
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(Date.UTC(y, m - 1, d)));
+}
+
 interface ProjectsShowcaseProps {
-  selectedDiscipline: DisciplineId | "all";
-  onChangeDiscipline: (id: DisciplineId | "all") => void;
+  selectedDiscipline: ProjectFilter;
+  onChangeDiscipline: (id: ProjectFilter) => void;
   title?: string;
   subtitle?: string;
   hideFilters?: boolean;
@@ -93,7 +107,15 @@ export function ProjectsShowcase({
   const visibleProjects =
     selectedDiscipline === "all"
       ? PROJECTS
-      : PROJECTS.filter((p) => p.discipline === selectedDiscipline);
+      : selectedDiscipline === "recent"
+        ? [...PROJECTS].sort((a, b) => {
+            const dateCmp = (b.publishedAt ?? "").localeCompare(
+              a.publishedAt ?? ""
+            );
+            if (dateCmp !== 0) return dateCmp;
+            return Number(b.number) - Number(a.number);
+          })
+        : PROJECTS.filter((p) => p.discipline === selectedDiscipline);
 
   useEffect(() => {
     if (!activeProject) return;
@@ -145,6 +167,19 @@ export function ProjectsShowcase({
               }`}
             >
               All ({PROJECTS.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeDiscipline("recent")}
+              aria-label="Show projects ordered from newest to oldest published"
+              className={`inline-flex min-h-[42px] shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border px-4 py-2 font-mono text-xs font-medium transition sm:min-h-0 ${
+                selectedDiscipline === "recent"
+                  ? "border-foreground bg-primary text-primary-foreground"
+                  : "border-border bg-card text-foreground hover:bg-surface"
+              }`}
+            >
+              <Clock className="size-3.5" />
+              <span>Recent</span>
             </button>
             {DISCIPLINES.map((d) => {
               const active = selectedDiscipline === d.id;
@@ -227,6 +262,15 @@ export function ProjectsShowcase({
                         <span className="tabular-nums text-foreground/75">
                           {project.number}
                         </span>
+                        {selectedDiscipline === "recent" &&
+                          project.publishedAt && (
+                            <>
+                              <span>·</span>
+                              <span className="text-foreground/85">
+                                {formatPublishedDate(project.publishedAt)}
+                              </span>
+                            </>
+                          )}
                         <span>·</span>
                         <span>{project.status}</span>
                       </div>
