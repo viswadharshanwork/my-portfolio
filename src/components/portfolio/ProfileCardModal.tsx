@@ -124,7 +124,7 @@ export function ProfileCardModal({ open, onClose }: ProfileCardModalProps) {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#121011]/80 via-transparent to-transparent" />
                 <p className="absolute bottom-2.5 left-3 font-mono text-[10px] tracking-[0.14em] text-[#E8E4E0]/85 uppercase">
-                  MECHATRONICS & AUTOMATION
+                  INTELLIGENT SYSTEMS BUILDER
                 </p>
               </div>
 

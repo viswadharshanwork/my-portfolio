@@ -22,24 +22,26 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Viswa Dharshan S — Mechatronics, AI & Software Portfolio",
+  title: "Viswa Dharshan S — Intelligent Systems Builder",
   description:
-    "Portfolio of Viswa Dharshan S, a B.Tech Mechatronics and Automation Engineering student at VIT Chennai building intelligent systems across AI/ML, embedded systems, IoT, robotics, CAD, and software development.",
+    "Portfolio of Viswa Dharshan S, a second-year B.Tech Mechatronics, Robotics, and Automation Engineering student at VIT Chennai building systems across applied AI, embedded hardware, and software.",
   keywords: [
     "Viswa Dharshan S",
-    "Mechatronics and Automation",
+    "Intelligent Systems Builder",
+    "Mechatronics, Robotics, and Automation",
     "VIT Chennai",
-    "AI & ML Portfolio",
+    "Applied AI",
+    "Machine Learning",
     "Embedded Systems",
     "ESP32",
-    "Arduino",
+    "PyTorch",
+    "FastAPI",
     "SolidWorks",
-    "Machine Learning",
   ],
   openGraph: {
-    title: "Viswa Dharshan S — Mechatronics, AI & Software Portfolio",
+    title: "Viswa Dharshan S — Intelligent Systems Builder",
     description:
-      "Building intelligent systems at the intersection of engineering and technology.",
+      "Engineering across hardware, intelligence, and code.",
     type: "website",
   },
 };

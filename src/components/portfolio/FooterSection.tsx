@@ -178,7 +178,7 @@ export function FooterSection({ onOpenContact }: FooterSectionProps) {
           {/* Legal & Back to top */}
           <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-[#E8E4E0]/12 pt-6 text-xs text-[#E8E4E0]/55">
             <p>
-              © 2026 {PROFILE.name}. Mechatronics &amp; Automation Engineering,
+              © 2026 {PROFILE.name}. Mechatronics, Robotics, and Automation Engineering,
               VIT Chennai.
             </p>
             <button

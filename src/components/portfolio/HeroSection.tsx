@@ -28,7 +28,7 @@ export function HeroSection({
               className="size-1.5 shrink-0 rounded-full bg-[#7FB069] animate-status-pulse"
               aria-hidden="true"
             />
-            <span>Mechatronics & Automation · VIT Chennai</span>
+            <span>Intelligent Systems Builder · VIT Chennai</span>
           </div>
 
           <div className="space-y-3 sm:space-y-4">
