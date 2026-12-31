@@ -196,6 +196,7 @@ export const DISCIPLINES: DisciplineMeta[] = [
       "passage",
       "odor-explorer",
       "forestguard-ai",
+      "resq-neural",
     ],
   },
   {
@@ -1140,6 +1141,85 @@ export const PROJECTS: ProjectItem[] = [
           "MIT-licensed FastAPI backend, PyTorch U-Net code, React/Leaflet frontend, offline sample rasters, and CI checks.",
         type: "github",
         url: "https://github.com/viswadharshanwork/ForestGuard-AI",
+      },
+    ],
+    deviceFrame: "desktop",
+  },
+  {
+    id: "resq-neural",
+    number: "18",
+    publishedAt: "2026-12-31",
+    title: "ResQ Neural",
+    shortTitle: "ResQ Neural",
+    discipline: "ai-ml",
+    category: "AI / GIS / Intelligent Systems",
+    status: "Live demo deployed",
+    development: "Independent project",
+    summary:
+      "AI-assisted emergency-response simulation platform combining eight coordinated agents, multilingual incident intake, GIS-based routing, and simulated traffic signal prioritization across San Francisco and Madurai.",
+    overview:
+      "ResQ Neural integrates multi-agent orchestration, OpenStreetMap road networks, Dijkstra routing, dynamic ambulance dispatch, simulated emergency green corridors, and hospital coordination. Optional local Qwen3 and Whisper integration supports multilingual incident processing with structured validation and offline fallback.",
+    image: "/images/portfolio/project-resq-neural.png",
+    imageAlt:
+      "ResQ Neural command center screenshot showing San Francisco OpenStreetMap routing, active incident INC-001, ambulance AMB-12 recommendation, and simulated green corridor controls",
+    technologies: [
+      "React",
+      "TypeScript",
+      "GIS",
+      "OpenStreetMap",
+      "Ollama",
+      "Qwen3",
+      "Python",
+      "Dijkstra",
+      "Vercel",
+    ],
+    features: [
+      "Eight coordinated software agents spanning intake, assessment, fleet filtering, routing, dispatch ranking, signal priority, hospital transfer, and analytics",
+      "Bounded OpenStreetMap directed road networks for San Francisco (14,484 edges) and Madurai (40,856 edges) with 2,244 simulated signals",
+      "Multilingual incident intake across English, Tamil, Romanized Tamil, and mixed reports with operator review and offline deterministic fallback",
+      "Optional local Qwen3 4B inference (Ollama) and local Whisper Base speech recognition validated with Zod schemas",
+      "Dijkstra routing, dynamic rerouting, simulated emergency green corridors, hospital capacity handoff, replay, and 14 reproducible scenarios",
+    ],
+    contributions: [
+      "Sole contributor on GitHub (React/TypeScript command center, Web Worker engine, OSM graph pipeline, local AI integration, CI & 74 tests)",
+    ],
+    metrics: [
+      { label: "Coordinated Agents", value: "8" },
+      { label: "Supported Cities", value: "2" },
+      { label: "Directed Road Edges", value: "55,340" },
+      { label: "Reproducible Scenarios", value: "14" },
+      { label: "Passing Tests", value: "74" },
+      { label: "Max Sim Reduction", value: "22.7%" },
+    ],
+    metricsNote:
+      "Default Seed 42 simulation results: San Francisco 265 s → 212 s (53 s saved, 20.0%); Madurai 247 s → 191 s (56 s saved, 22.7%). Simulated educational outcomes only.",
+    disclaimer:
+      "Educational simulation only — no real emergency services, ambulances, or traffic signals are connected. Public demo uses deterministic multilingual rules; Qwen3/Whisper require optional local services. Tamil speech recognition remains a documented limitation. Map data © OpenStreetMap contributors (ODbL 1.0).",
+    githubUrl: "https://github.com/viswadharshanwork/ResQ-Neural",
+    githubLabel: "View on GitHub",
+    liveUrl: "https://resq-neural.vercel.app/",
+    liveLabel: "Live demo",
+    resources: [
+      {
+        title: "Live Demo",
+        description:
+          "Public Vercel deployment of the ResQ Neural v1.4.0 simulator supporting San Francisco and Madurai.",
+        type: "live-demo",
+        url: "https://resq-neural.vercel.app/",
+      },
+      {
+        title: "Release v1.4.0",
+        description:
+          "GitHub release notes, benchmark summaries, and verification artifacts.",
+        type: "results",
+        url: "https://github.com/viswadharshanwork/ResQ-Neural/releases/tag/v1.4.0",
+      },
+      {
+        title: "GitHub Repository",
+        description:
+          "React/TypeScript source code, OpenStreetMap build scripts, architecture documentation, CI workflow, and 74 automated tests.",
+        type: "github",
+        url: "https://github.com/viswadharshanwork/ResQ-Neural",
       },
     ],
     deviceFrame: "desktop",
